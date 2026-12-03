@@ -204,4 +204,120 @@ It's set up for measurement only, matching `privacy.html`:
   nothing.
 
 If you add a page, include `<script src="/analytics.js" async></script>` in
-its `<head>`. If you change what's collected, update `privacy.html` too.
+its `<head>` (except `/admin`, which is private and not measured). If you change what's collected, update `privacy.html` too.
+
+## Metrics dashboard (`/admin`)
+
+A private page with the apps' numbers from both stores: installs and
+downloads, active devices and users, ratings and the newest reviews, crash
+and ANR rates, and revenue. It covers the apps in
+[`scripts/metrics/apps.json`](scripts/metrics/apps.json): A Simple Way to
+Pray, Early Bloom and Idle Bible.
+
+**How it stays private.** This repo and every file in it are public, so
+neither holds a number or an email address.
+
+- [`admin.html`](admin.html) is an empty shell. It signs in with Google
+  (Firebase Auth on this project), then reads the numbers from Firestore.
+- [`firestore.rules`](firestore.rules) let an account read them only if its
+  token carries `admin: true`. That flag is given to one account by
+  [`scripts/metrics/grant_admin.py`](scripts/metrics/grant_admin.py).
+  Nobody writes from a browser; the collector writes with a service account.
+- `/admin` is sent with `noindex` and `no-store` (`firebase.json`), isn't
+  linked from anywhere, and doesn't load Google Analytics.
+- `/admin#demo` shows made-up numbers without signing in, for checking the
+  layout.
+
+**Where the numbers come from.** The **Metrics** workflow
+(`.github/workflows/metrics.yml`) runs
+[`scripts/metrics/collect.py`](scripts/metrics/collect.py) daily. It
+re-reads the last 35 days, because the stores revise recent days, and writes
+`metricsDaily/{YYYY-MM-DD}` plus a summary, `metrics/latest`.
+
+| What | Android | iOS |
+|---|---|---|
+| Installs / downloads | Play Console's reports bucket (`stats/installs`) | Sales and Trends (first downloads, not updates) |
+| Active devices | the same report ("Active Device Installs") | Analytics Reports, "App Sessions Standard" (unique devices, approximate) |
+| Rating | the bucket's `stats/ratings` | iTunes lookup, US store |
+| Reviews | Android Publisher API (last week only, with text) | App Store Connect customer reviews |
+| Crashes | Play Developer Reporting API: crash and ANR rates | Analytics Reports, "App Crashes" |
+| Revenue | the bucket's `sales/` reports (charged orders, before Google's fee) | Sales and Trends, developer proceeds (after Apple's) |
+
+GA4 active users appear for any app with a `ga4Property` in `apps.json`.
+Early Bloom and Idle Bible have no Firebase Analytics, so this is only for A
+Simple Way to Pray.
+
+Reviewer names and nicknames are never stored. A source that isn't set up
+is skipped, and one that fails is listed under "Collector notes" on the
+page, so one broken API doesn't blank the rest.
+
+**Expect lag and a few rough edges:**
+- The stores report a day or two behind.
+- Apple's Analytics Reports begin a day or two after the collector first
+  asks for them. Until then, iOS crashes and active devices are blank.
+- Apple's report and column names are matched by name. If Apple renames
+  one, it reads as blank: check `CRASHES_REPORT` and `SESSIONS_REPORT` in
+  `scripts/metrics/sources/apple.py`.
+- Google's crash rates stop at the newest day Play has finished.
+
+### One-time setup
+
+Nothing is collected until these are done. A run before then fails at the
+write step and says what's missing.
+
+1. **Firebase (project `hallowed-gains-website`).**
+   - Create a Firestore database (production mode).
+   - Under Authentication, turn on Google sign-in. `hallowedgains.com` must be
+     among its authorized domains.
+   - Register a web app in Project settings. Hosting then serves its config at
+     `/__/firebase/init.json`, which the page reads, so no keys are written into
+     it.
+2. **The rules.** The **Deploy Firestore rules** workflow publishes
+   `firestore.rules` when it changes on `main`, using the Hosting deploy's
+   service account. Give that account two more roles in Google Cloud IAM for
+   this project: *Firebase Rules Admin* and *Service Usage Consumer*. Then
+   run the workflow once by hand.
+3. **A service account for the collector,** in this project. Save its JSON key
+   as the repository secret `METRICS_SERVICE_ACCOUNT_JSON`, then grant it:
+   - *Cloud Datastore User*, to write Firestore;
+   - in Play Console → Users and permissions, invite its email, with *View app
+     information and download bulk reports* and *View financial data* and
+     *Reply to reviews* (needed to read them) for the three apps;
+   - with the *Google Play Developer Reporting API* and *Google Play Android
+     Developer API* enabled in the project;
+   - *Viewer* on A Simple Way to Pray's GA4 property, with the *Google
+     Analytics Data API* enabled.
+4. **Play's reports bucket.** Play Console → Download reports → Statistics →
+   "Copy Cloud Storage URI" gives `gs://pubsite_prod_rev_<number>/…`. Set
+   `pubsite_prod_rev_<number>` as the repository *variable*
+   `PLAY_REPORTS_BUCKET`.
+5. **App Store Connect.** Under Users and Access → Integrations, create a
+   team key with the *Sales and Reports* role. Analytics Reports need *Admin*
+   the first time, to start the reports. Then save four repository secrets:
+   - `ASC_KEY_ID`;
+   - `ASC_ISSUER_ID`;
+   - `ASC_PRIVATE_KEY`, the `.p8` file's contents;
+   - `ASC_VENDOR_NUMBER`, from Payments and Financial Reports, top left.
+6. **GA4.** Set A Simple Way to Pray's numeric property ID as `ga4Property` in
+   `scripts/metrics/apps.json`. It's under GA4 Admin → Property details, and
+   isn't the `G-` measurement ID.
+7. **Run the Metrics workflow by hand,** then sign in at
+   https://hallowedgains.com/admin once. That creates the account. Then give
+   it the flag with a key that may manage Firebase Auth users (the collector's,
+   given *Firebase Authentication Admin*, or any owner's):
+
+   ```sh
+   pip install -r scripts/metrics/requirements.txt
+   python3 scripts/metrics/grant_admin.py <your email> --key <key.json>
+   ```
+
+   Sign out and back in at `/admin`. `--revoke` takes the flag away.
+
+**Running it locally:**
+- `python3 scripts/metrics/collect.py --dry-run` prints what it would write.
+  It uses the same environment variables as the workflow, with the key as a
+  file path in `METRICS_SERVICE_ACCOUNT_FILE`.
+- To run the tests:
+  `python3 -m unittest discover -s scripts/metrics/tests -t scripts/metrics`.
+- **Adding an app:** add an entry to `apps.json`, and give the collector
+  access to it in Play Console.

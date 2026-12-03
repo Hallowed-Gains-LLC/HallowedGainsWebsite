@@ -1,0 +1,34 @@
+rules_version = '2';
+
+// Firestore for hallowedgains.com holds one thing: the app metrics behind
+// the private /admin dashboard (README.md → "Metrics dashboard").
+//
+// - Only an account whose Firebase Auth token carries `admin: true` may read
+//   them. That flag is set by scripts/metrics/grant_admin.py, so no email
+//   address is written here (this file is public, like the whole repo).
+// - Nobody writes from a browser: the daily Metrics workflow writes with a
+//   service account, which these rules don't apply to.
+// - Everything else is closed.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+
+    // metrics/latest: the summary per app and platform.
+    match /metrics/{doc} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    // metricsDaily/{YYYY-MM-DD}: one document per day, for the trend lines.
+    match /metricsDaily/{day} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    match /{path=**} {
+      allow read, write: if false;
+    }
+  }
+}
