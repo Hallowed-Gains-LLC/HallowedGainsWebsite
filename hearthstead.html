@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hearthstead: Before Winter — A Survival Town-Builder for Your Phone</title>
+    <meta name="description" content="Five exiled families, one cart of supplies, and a winter on the way. Hearthstead: Before Winter is a 3D survival town-builder with no ads and no in-app purchases. Coming soon to iPhone and Android.">
+    <!-- Open Graph / social preview -->
+    <meta property="og:title" content="Hearthstead: Before Winter">
+    <meta property="og:description" content="Five exiled families, one cart of supplies, and a winter on the way. A 3D survival town-builder, coming soon to iPhone and Android.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://hallowedgains.com/hearthstead">
+    <meta property="og:image" content="https://hallowedgains.com/hearthstead-shots/valley.webp">
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="hearthstead-icon.png">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#F7F3E3',   // ivory
+                            100: '#EDE4CC',  // warm ivory (borders / subtle bg)
+                            200: '#DED2B2',  // warm ivory hover
+                            500: '#8A7866',  // warm muted brown (secondary text)
+                            800: '#65342F',  // burgundy red (accent / hover)
+                            900: '#322E2C',  // dark brown/black (headings / dark bg)
+                        },
+                        gold: {
+                            DEFAULT: '#AF9164',
+                            soft: '#EFE3CB',
+                            deep: '#7A6340',
+                        },
+                        silver: {
+                            DEFAULT: '#B4B6B7',
+                            soft: '#E6E7E8',
+                            deep: '#6E7172',
+                        },
+                        burgundy: {
+                            soft: '#F0DCD9',
+                            deep: '#4A2421',
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Analytics (see /analytics.js) -->
+    <script src="/analytics.js" async></script>
+</head>
+<body class="bg-brand-50 text-brand-900 font-sans antialiased flex flex-col min-h-screen">
+
+    <!-- Gold accent stripe -->
+    <div class="h-1 bg-gold w-full"></div>
+
+    <!-- Header -->
+    <header class="bg-brand-900 shadow-lg sticky top-0 z-50 border-b border-gold/40">
+        <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="/" class="flex items-center gap-2 text-brand-50 font-serif font-semibold text-xl tracking-tight">
+                <img src="HallowedGains_Logo_Lettermark_Gold.png" alt="Hallowed Gains Logo" class="h-9 w-auto object-contain">
+                Hallowed Gains LLC
+            </a>
+            <nav>
+                <ul class="flex gap-6 text-sm font-medium text-brand-50/70">
+                    <li><a href="/" class="hover:text-gold transition-colors">Home</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+
+        <!-- Hero Section -->
+        <section class="bg-brand-900 text-brand-50 border-b-2 border-gold/70 relative overflow-hidden">
+            <div class="max-w-3xl mx-auto px-6 py-16 md:py-24 text-center relative z-10">
+                <div class="flex justify-center mb-6">
+                    <div class="bg-white p-4 rounded-2xl shadow-lg border border-gold/40">
+                        <img src="hearthstead-icon.png" alt="Hearthstead App Icon" class="w-20 h-20 md:w-24 md:h-24 object-contain rounded-xl">
+                    </div>
+                </div>
+                <span class="inline-block text-xs font-semibold uppercase tracking-[0.25em] text-gold mb-4">Coming soon to iPhone&nbsp;&amp;&nbsp;Android</span>
+                <h1 class="font-serif text-4xl md:text-6xl font-bold text-brand-50 mb-5 leading-tight">
+                    Hearthstead: <span class="text-gold">Before Winter</span>
+                </h1>
+                <p class="text-lg md:text-xl text-brand-50/75 max-w-2xl mx-auto mb-4 leading-relaxed">
+                    Cast out of their homeland, five families reach an empty valley with one cart of supplies. Winter does not wait.
+                </p>
+                <p class="text-sm text-brand-50/60 max-w-xl mx-auto mb-9 leading-relaxed">
+                    A 3D survival town-builder made for a phone. Fell timber, raise houses, find food and lay in firewood, and lead a handful of people through their first winters to a village that lasts.
+                </p>
+                <p class="inline-block text-sm font-semibold text-brand-900 bg-gold rounded-full px-5 py-2">Coming soon to the App Store and Google Play</p>
+                <p class="text-xs text-brand-50/50 mt-4">One purchase &middot; No ads &middot; No in-app purchases</p>
+            </div>
+        </section>
+
+        <!-- The valley (the game's own picture, taken by `npm run shots` in the hearthstead repo) -->
+        <section class="max-w-5xl mx-auto px-6 pt-16 md:pt-20">
+            <img src="hearthstead-shots/valley.webp" width="1024" height="500" alt="A village in Hearthstead in autumn: red-roofed houses, a chapel, fields and a pasture between the forest and the river" class="w-full h-auto rounded-2xl border border-brand-100 shadow-md">
+        </section>
+
+        <!-- Two stories -->
+        <section class="max-w-5xl mx-auto px-6 py-16 md:py-20">
+            <div class="text-center mb-12">
+                <h2 class="font-serif text-3xl font-bold text-brand-900 mb-4">Two Stories to Play Through</h2>
+                <p class="text-brand-500 max-w-2xl mx-auto leading-relaxed">
+                    The village is the same in both. The telling is not: visitors bring decisions, and the village chronicle keeps what you chose.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                <div class="bg-white rounded-2xl p-7 border border-brand-100 shadow-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="bg-brand-50 p-2 rounded-lg border border-brand-100">
+                            <i data-lucide="scroll" class="w-5 h-5 text-brand-800"></i>
+                        </div>
+                        <h3 class="font-semibold text-brand-900">The Exiles of Carrow</h3>
+                    </div>
+                    <p class="text-brand-500 leading-relaxed text-sm">
+                        An invented tale of five families driven from their home, and what they make of the valley they are left with.
+                    </p>
+                </div>
+                <div class="bg-white rounded-2xl p-7 border border-brand-100 shadow-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="bg-brand-50 p-2 rounded-lg border border-brand-100">
+                            <i data-lucide="ship" class="w-5 h-5 text-brand-800"></i>
+                        </div>
+                        <h3 class="font-semibold text-brand-900">The Saxon Settlement, 1839</h3>
+                    </div>
+                    <p class="text-brand-500 leading-relaxed text-sm">
+                        The Saxon Lutheran emigration to Missouri, year by year from the spring of 1839 to <strong class="text-brand-800">the founding of the Missouri Synod in 1847</strong>. Told with care, but not reviewed by a historian.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screenshots (taken from the game by `npm run shots` in the
+             hearthstead repo, resized to 540 px wide WebP) -->
+        <section class="bg-white py-16 md:py-20 border-y border-brand-100">
+            <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="font-serif text-3xl font-bold text-brand-900 mb-4">A Look Inside</h2>
+                <p class="text-brand-500 max-w-2xl mx-auto leading-relaxed">
+                    Screenshots from the game on a phone.
+                </p>
+            </div>
+            <div class="flex md:grid md:grid-cols-3 lg:grid-cols-6 gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-4 -mx-6 px-6 md:mx-0 md:px-0">
+                <figure class="snap-center shrink-0 w-56 md:w-auto">
+                    <img src="hearthstead-shots/village.webp" width="540" height="960" loading="lazy" alt="A village of seventy-one people in autumn, with its stores of timber, stone, firewood and food along the top" class="w-full h-auto rounded-2xl border border-brand-100 shadow-md bg-brand-900">
+                    <figcaption class="text-xs text-brand-500 mt-3 text-center leading-snug">A village in its ninth autumn</figcaption>
+                </figure>
+                <figure class="snap-center shrink-0 w-56 md:w-auto">
+                    <img src="hearthstead-shots/build.webp" width="540" height="960" loading="lazy" alt="The build bar with the Homes tray open, showing House and Boarding House" class="w-full h-auto rounded-2xl border border-brand-100 shadow-md bg-brand-900">
+                    <figcaption class="text-xs text-brand-500 mt-3 text-center leading-snug">Homes, food, industry and roads</figcaption>
+                </figure>
+                <figure class="snap-center shrink-0 w-56 md:w-auto">
+                    <img src="hearthstead-shots/winter.webp" width="540" height="960" loading="lazy" alt="The same village under snow at seven below, with the midwinter service at the chapel" class="w-full h-auto rounded-2xl border border-brand-100 shadow-md bg-brand-900">
+                    <figcaption class="text-xs text-brand-500 mt-3 text-center leading-snug">Winter, and the midwinter service</figcaption>
+                </figure>
+                <figure class="snap-center shrink-0 w-56 md:w-auto">
+                    <img src="hearthstead-shots/chronicle.webp" width="540" height="960" loading="lazy" alt="The Chronicle: an entry called The first grave, with a verse from John 11" class="w-full h-auto rounded-2xl border border-brand-100 shadow-md bg-brand-900">
+                    <figcaption class="text-xs text-brand-500 mt-3 text-center leading-snug">The chronicle keeps the years</figcaption>
+                </figure>
+                <figure class="snap-center shrink-0 w-56 md:w-auto">
+                    <img src="hearthstead-shots/saxon.webp" width="540" height="960" loading="lazy" alt="A story card in the Saxon Settlement: two families from over the ridge ask to make their homes here" class="w-full h-auto rounded-2xl border border-brand-100 shadow-md bg-brand-900">
+                    <figcaption class="text-xs text-brand-500 mt-3 text-center leading-snug">Visitors bring decisions</figcaption>
+                </figure>
+                <figure class="snap-center shrink-0 w-56 md:w-auto">
+                    <img src="hearthstead-shots/begin.webp" width="540" height="960" loading="lazy" alt="Starting a settlement: choose a story, a size of valley and a level of hardship" class="w-full h-auto rounded-2xl border border-brand-100 shadow-md bg-brand-900">
+                    <figcaption class="text-xs text-brand-500 mt-3 text-center leading-snug">Choose a story, a valley and a hardship</figcaption>
+                </figure>
+            </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="max-w-5xl mx-auto px-6 py-16 md:py-20">
+            <div class="text-center mb-12">
+                <h2 class="font-serif text-3xl font-bold text-brand-900 mb-4">Build a Village That Lasts</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                <div class="bg-white rounded-2xl p-7 border border-brand-100 shadow-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="bg-brand-50 p-2 rounded-lg border border-brand-100">
+                            <i data-lucide="home" class="w-5 h-5 text-brand-800"></i>
+                        </div>
+                        <h3 class="font-semibold text-brand-900">From a Cart to a Town</h3>
+                    </div>
+                    <p class="text-brand-500 leading-relaxed text-sm">
+                        Start with fifteen people and one cart, and grow to a town of seventy-five. <strong class="text-brand-800">More than twenty goals</strong> lead from the first cabin to a stone church.
+                    </p>
+                </div>
+                <div class="bg-white rounded-2xl p-7 border border-brand-100 shadow-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="bg-brand-50 p-2 rounded-lg border border-brand-100">
+                            <i data-lucide="snowflake" class="w-5 h-5 text-brand-800"></i>
+                        </div>
+                        <h3 class="font-semibold text-brand-900">Seasons That Matter</h3>
+                    </div>
+                    <p class="text-brand-500 leading-relaxed text-sm">
+                        Food spoils, firewood runs down and coats wear out. <strong class="text-brand-800">Dry summers, hard winters, blight, fire and sickness</strong> all come, and the signs of the season warn you first.
+                    </p>
+                </div>
+                <div class="bg-white rounded-2xl p-7 border border-brand-100 shadow-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="bg-brand-50 p-2 rounded-lg border border-brand-100">
+                            <i data-lucide="wheat" class="w-5 h-5 text-brand-800"></i>
+                        </div>
+                        <h3 class="font-semibold text-brand-900">A Working Village</h3>
+                    </div>
+                    <p class="text-brand-500 leading-relaxed text-sm">
+                        Fields, orchards and pastures laid out to the size you want. Mines, smithies, tailors, a market, a school, a tavern and a trading post, joined by roads and bridges.
+                    </p>
+                </div>
+                <div class="bg-white rounded-2xl p-7 border border-brand-100 shadow-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="bg-brand-50 p-2 rounded-lg border border-brand-100">
+                            <i data-lucide="church" class="w-5 h-5 text-brand-800"></i>
+                        </div>
+                        <h3 class="font-semibold text-brand-900">A People of Faith</h3>
+                    </div>
+                    <p class="text-brand-500 leading-relaxed text-sm">
+                        The settlers are Christians, and the game treats that as part of who they are. They build a chapel and call a pastor, and the chronicle carries verses from the <strong class="text-brand-800">World English Bible</strong>.
+                    </p>
+                </div>
+                <div class="bg-white rounded-2xl p-7 border border-brand-100 shadow-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="bg-brand-50 p-2 rounded-lg border border-brand-100">
+                            <i data-lucide="sliders-horizontal" class="w-5 h-5 text-brand-800"></i>
+                        </div>
+                        <h3 class="font-semibold text-brand-900">Play Your Way</h3>
+                    </div>
+                    <p class="text-brand-500 leading-relaxed text-sm">
+                        Three sizes of valley and three levels of hardship, from gentle to harsh. Pause at any time, or run the days at up to ten times speed.
+                    </p>
+                </div>
+                <div class="bg-white rounded-2xl p-7 border border-brand-100 shadow-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="bg-brand-50 p-2 rounded-lg border border-brand-100">
+                            <i data-lucide="smartphone" class="w-5 h-5 text-brand-800"></i>
+                        </div>
+                        <h3 class="font-semibold text-brand-900">Made for a Phone</h3>
+                    </div>
+                    <p class="text-brand-500 leading-relaxed text-sm">
+                        Keep up to three villages, saved on your phone. No account, nothing about you collected, and it plays without a connection.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- No Ads Banner -->
+        <section class="bg-white py-14 border-y border-brand-100">
+            <div class="max-w-3xl mx-auto px-6 text-center">
+                <div class="flex justify-center mb-4">
+                    <div class="bg-brand-50 p-3 rounded-xl border border-brand-100">
+                        <i data-lucide="shield-check" class="w-6 h-6 text-brand-800"></i>
+                    </div>
+                </div>
+                <h2 class="font-serif text-2xl md:text-3xl font-bold text-brand-900 mb-3">No Ads. No In-App Purchases.</h2>
+                <p class="text-brand-500 max-w-xl mx-auto leading-relaxed">
+                    One purchase, the whole game. No timers to skip and nothing to buy inside it.
+                </p>
+            </div>
+        </section>
+
+        <!-- Bottom CTA: swap for the store badges (as on idle-bible.html) when the game is out -->
+        <section class="max-w-5xl mx-auto px-6 py-16 md:py-20">
+            <div class="max-w-md mx-auto text-center">
+                <div class="bg-brand-900 p-8 rounded-2xl border border-gold/50 shadow-xl">
+                    <div class="flex justify-center mb-4">
+                        <div class="bg-white p-3 rounded-xl border border-gold/50">
+                            <img src="hearthstead-icon.png" alt="Hearthstead App Icon" class="w-10 h-10 object-contain rounded-lg">
+                        </div>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-brand-50 mb-2">Coming Soon</h3>
+                    <p class="text-sm text-brand-50/70 leading-relaxed">
+                        Hearthstead: Before Winter is on its way to iPhone and Android, on the App Store and Google Play.
+                    </p>
+                    <p class="text-xs text-brand-50/50 mt-4">Hearthstead is not endorsed by any church body. Google Play is a trademark of Google LLC. Apple, iPhone, and the App Store are trademarks of Apple Inc., registered in the U.S. and other countries.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-900 text-brand-50/70 py-10 text-center text-sm border-t-2 border-gold">
+        <div class="max-w-5xl mx-auto px-6 flex flex-col items-center justify-center gap-3">
+            <nav aria-label="Footer">
+                <ul class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-brand-50/70">
+                    <li><a href="/" class="hover:text-gold transition-colors">Home</a></li>
+                    <li><a href="/contact.html" class="hover:text-gold transition-colors">Contact</a></li>
+                    <li><a href="/privacy.html" class="hover:text-gold transition-colors">Privacy Policy</a></li>
+                    <li><a href="/terms.html" class="hover:text-gold transition-colors">Terms of Service</a></li>
+                </ul>
+            </nav>
+            <div class="flex items-center gap-5">
+                <a href="https://www.facebook.com/hallowedgains" target="_blank" rel="noopener noreferrer" aria-label="Hallowed Gains on Facebook" class="hover:text-gold transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                </a>
+                <a href="https://www.instagram.com/hallowedgainsllc/" target="_blank" rel="noopener noreferrer" aria-label="Hallowed Gains on Instagram" class="hover:text-gold transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                </a>
+            </div>
+            <p>&copy; <script>document.write(new Date().getFullYear())</script> Hallowed Gains LLC. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Initialize Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
