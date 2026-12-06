@@ -29,6 +29,9 @@ game and the rules games must follow. This repo only pulls them in:
   each source). All of these are gitignored.
 - [`games/index.html`](games/index.html) is the menu. It renders
   `games.json`, so it never needs editing.
+  A game whose `game.json` says `"locked": true` gets a padlock over its
+  picture and "Locked: needs a password"; the game itself does the asking
+  (Hearthstead, until it is out).
 
 ### How games go live
 
