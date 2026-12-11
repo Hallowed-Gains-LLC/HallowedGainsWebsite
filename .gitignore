@@ -7,3 +7,6 @@
 # Apps' privacy policies are copied into privacy.html at deploy time by
 # scripts/fetch-policies.py; only the list of sources lives here.
 /policies/versions.json
+
+# Python caches from running scripts/ locally.
+__pycache__/

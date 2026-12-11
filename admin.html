@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- A private page: never indexed, never cached, no analytics.
+         The page holds no data. The numbers are in Firestore, readable only
+         by a signed-in account with the admin flag (firestore.rules,
+         scripts/metrics/grant_admin.py). README.md → "Metrics dashboard". -->
+    <meta name="robots" content="noindex, nofollow">
+    <title>Metrics — Hallowed Gains</title>
+    <link rel="icon" type="image/png" href="HallowedGains_Logo_Lettermark_Gold.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Playfair Display', 'serif'] },
+                    colors: {
+                        brand: { 50: '#F7F3E3', 100: '#EDE4CC', 200: '#DED2B2', 500: '#8A7866', 800: '#65342F', 900: '#322E2C' },
+                        gold: { DEFAULT: '#AF9164', soft: '#EFE3CB', deep: '#7A6340' },
+                        burgundy: { soft: '#F0DCD9', deep: '#4A2421' },
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .tile-value { font-variant-numeric: tabular-nums; }
+        .spark path { fill: none; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+    </style>
+</head>
+<body class="bg-brand-50 text-brand-900 font-sans antialiased min-h-screen">
+    <div class="h-1 bg-gold w-full"></div>
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+        <header class="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div>
+                <h1 class="font-serif text-3xl font-semibold">App metrics</h1>
+                <p id="updated" class="text-brand-500 text-sm mt-1"></p>
+            </div>
+            <div id="account" class="text-sm text-brand-500 flex items-center gap-3"></div>
+        </header>
+        <div id="banner"></div>
+        <div id="content">
+            <p class="text-brand-500">Loading…</p>
+        </div>
+    </main>
+
+<script type="module">
+/*
+ * The private metrics dashboard.
+ *
+ * Sign in with Google (Firebase Auth on the hallowed-gains-website project),
+ * then read two things from Firestore, both written daily by
+ * scripts/metrics/collect.py:
+ *   metrics/latest        per app and platform: 7- and 30-day totals, the
+ *                         latest gauges (active devices, crash and ANR
+ *                         rates), ratings, newest reviews, collector notes
+ *   metricsDaily/{date}   the last 90 days, for the trend lines
+ * The Firestore rules refuse both to anyone without the `admin` claim.
+ *
+ * #demo renders made-up numbers without Firebase, to check the layout.
+ */
+
+const FIREBASE_VERSION = '10.12.2';
+const DEMO = location.hash === '#demo';
+
+// Google Play's "bad behavior" thresholds: above these, Play may show the
+// app less in search and warn users.
+const PLAY_CRASH_LIMIT = 0.0109;
+const PLAY_ANR_LIMIT = 0.0047;
+
+const PLATFORMS = [
+    ['android', 'Google Play'],
+    ['ios', 'App Store'],
+    ['web', 'Web & app (GA4)'],
+];
+
+const $ = (id) => document.getElementById(id);
+
+/** Text safe to put in HTML: reviews are written by the public. */
+function esc(value) {
+    return String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+const fmt = (n) => (n == null ? '—' : Number(n).toLocaleString());
+const pct = (n) => (n == null ? '—' : `${(n * 100).toFixed(2)}%`);
+const money = (m) => {
+    const entries = Object.entries(m || {}).filter(([, v]) => v);
+    if (!entries.length) return '—';
+    return entries.map(([cur, v]) => {
+        try { return new Intl.NumberFormat(undefined, { style: 'currency', currency: cur }).format(v); }
+        catch { return `${v.toFixed(2)} ${cur}`; }
+    }).join(' · ');
+};
+const stars = (n) => (n == null ? '' : '★'.repeat(Math.round(n)) + '☆'.repeat(5 - Math.round(n)));
+
+/** Add up money maps ({USD: 3.99}) across apps. */
+function addMoney(target, m) {
+    for (const [cur, v] of Object.entries(m || {})) target[cur] = (target[cur] || 0) + v;
+    return target;
+}
+
+/* ---------------------------------------------------------------- rendering */
+
+function tile(label, value, sub = '', warn = false) {
+    return `<div class="rounded-xl border ${warn ? 'border-red-300 bg-red-50' : 'border-brand-100 bg-white'} p-3">
+        <div class="text-xs uppercase tracking-wide text-brand-500">${esc(label)}</div>
+        <div class="tile-value text-xl font-semibold mt-0.5 ${warn ? 'text-red-700' : ''}">${value}</div>
+        ${sub ? `<div class="text-xs text-brand-500 mt-0.5">${sub}</div>` : ''}
+    </div>`;
+}
+
+/** A small SVG line over the daily values (gaps where a day has none). */
+function sparkline(points, color) {
+    const values = points.map((p) => p.v).filter((v) => v != null);
+    if (values.length < 2) return '<div class="text-xs text-brand-500">No trend yet</div>';
+    const w = 260, h = 44, max = Math.max(...values), min = Math.min(0, ...values);
+    const x = (i) => (i / (points.length - 1)) * (w - 4) + 2;
+    const y = (v) => h - 3 - ((v - min) / (max - min || 1)) * (h - 6);
+    let d = '', pen = false;
+    points.forEach((p, i) => {
+        if (p.v == null) { pen = false; return; }
+        d += `${pen ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.v).toFixed(1)} `;
+        pen = true;
+    });
+    return `<svg class="spark w-full" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" stroke="${color}"/></svg>
+        <div class="flex justify-between text-[11px] text-brand-500"><span>${esc(points[0].d)}</span><span>max ${fmt(max)}</span><span>${esc(points[points.length - 1].d)}</span></div>`;
+}
+
+/** The daily values of one field for one app and platform, oldest first. */
+function series(daily, app, platform, field) {
+    return daily.map((doc) => ({ d: doc.date, v: doc.apps?.[app]?.[platform]?.[field] ?? null }));
+}
+
+function platformSection(key, platform, label, s, daily) {
+    const tiles = [];
+    let trend = '';
+    if (platform === 'android') {
+        tiles.push(tile('Installs, 7 days', fmt(s.installs7), `30 days: ${fmt(s.installs30)}`));
+        tiles.push(tile('Active devices', fmt(s.activeDevicesLatest?.value), s.totalInstallsLatest ? `${fmt(s.totalInstallsLatest.value)} total installs` : ''));
+        tiles.push(tile('Rating', s.rating?.average != null ? s.rating.average.toFixed(2) : '—', s.rating?.average != null ? stars(s.rating.average) : ''));
+        tiles.push(tile('Crash rate', pct(s.crashRateLatest?.value), s.crashRateLatest ? `as of ${esc(s.crashRateLatest.date)}` : '', s.crashRateLatest?.value > PLAY_CRASH_LIMIT));
+        tiles.push(tile('ANR rate', pct(s.anrRateLatest?.value), s.anrRateLatest ? `as of ${esc(s.anrRateLatest.date)}` : '', s.anrRateLatest?.value > PLAY_ANR_LIMIT));
+        tiles.push(tile('Revenue, 30 days', money(s.revenue30)));
+        trend = sparkline(series(daily, key, 'android', 'installs'), '#65342F');
+    } else if (platform === 'ios') {
+        tiles.push(tile('Downloads, 7 days', fmt(s.downloads7), `30 days: ${fmt(s.downloads30)}`));
+        tiles.push(tile('Active devices', fmt(s.activeDevicesLatest?.value), s.activeDevicesLatest ? `≈, ${esc(s.activeDevicesLatest.date)}` : ''));
+        tiles.push(tile('Rating (US)', s.rating?.average != null ? s.rating.average.toFixed(2) : '—', s.rating?.count != null ? `${stars(s.rating.average)} ${fmt(s.rating.count)} ratings` : ''));
+        tiles.push(tile('Crashes, 30 days', fmt(s.crashes30), s.sessions30 != null ? `${fmt(s.sessions30)} sessions` : ''));
+        tiles.push(tile('Proceeds, 30 days', money(s.proceeds30)));
+        trend = sparkline(series(daily, key, 'ios', 'downloads'), '#7A6340');
+    } else {
+        tiles.push(tile('Daily active users', fmt(s.activeUsersLatest?.value), s.activeUsersLatest ? esc(s.activeUsersLatest.date) : ''));
+        tiles.push(tile('28-day active users', fmt(s.activeUsers28)));
+        trend = sparkline(series(daily, key, 'web', 'activeUsers'), '#AF9164');
+    }
+    return `<section class="mt-4">
+        <h3 class="text-sm font-semibold text-brand-500 mb-2">${esc(label)}</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">${tiles.join('')}</div>
+        <div class="mt-2 max-w-md">${trend}</div>
+    </section>`;
+}
+
+function reviewList(reviews) {
+    if (!reviews?.length) return '';
+    return `<details class="mt-4">
+        <summary class="cursor-pointer text-sm font-semibold text-brand-500">Newest reviews (${reviews.length})</summary>
+        <ul class="mt-2 space-y-2">${reviews.map((r) => `
+            <li class="rounded-lg bg-white border border-brand-100 p-3 text-sm">
+                <div class="flex flex-wrap gap-x-3 text-xs text-brand-500">
+                    <span class="text-gold-deep">${stars(r.rating)}</span>
+                    <span>${r.store === 'ios' ? 'App Store' : 'Google Play'}</span><span>${esc(r.date)}</span>
+                </div>
+                ${r.title ? `<div class="font-semibold mt-1">${esc(r.title)}</div>` : ''}
+                <p class="mt-1 whitespace-pre-line">${esc(r.text)}</p>
+            </li>`).join('')}
+        </ul>
+    </details>`;
+}
+
+function render(latest, daily) {
+    const apps = latest?.apps || {};
+    $('updated').textContent = latest?.updatedAt
+        ? `Collected ${new Date(latest.updatedAt).toLocaleString()} · the stores report a day or two behind`
+        : 'Nothing collected yet: the Metrics workflow writes the first numbers on its next run.';
+
+    // Totals across every app: new installs and downloads, and money.
+    let installs30 = 0, any = false; const revenue = {};
+    for (const app of Object.values(apps)) {
+        for (const n of [app.android?.installs30, app.ios?.downloads30]) if (n != null) { installs30 += n; any = true; }
+        addMoney(revenue, app.android?.revenue30); addMoney(revenue, app.ios?.proceeds30);
+    }
+    const totals = `<div class="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-6">
+        ${tile('Installs & downloads, 30 days', any ? fmt(installs30) : '—', 'all apps, both stores')}
+        ${tile('Revenue & proceeds, 30 days', money(revenue), 'all apps')}
+        ${tile('Apps', fmt(Object.keys(apps).length))}
+    </div>`;
+
+    const notes = (latest?.notes || []).length
+        ? `<div class="rounded-xl border border-gold/50 bg-gold-soft p-4 mb-6 text-sm">
+               <div class="font-semibold mb-1">Collector notes</div>
+               <ul class="list-disc pl-5 space-y-0.5">${latest.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
+           </div>` : '';
+
+    const cards = Object.entries(apps).map(([key, app]) => {
+        const sections = PLATFORMS.filter(([p]) => app[p]).map(([p, label]) => platformSection(key, p, label, app[p], daily)).join('');
+        return `<article class="rounded-2xl bg-brand-100/40 border border-brand-100 p-5 mb-5">
+            <h2 class="font-serif text-2xl font-semibold">${esc(app.name)}</h2>
+            ${sections || '<p class="text-sm text-brand-500 mt-2">No numbers yet.</p>'}
+            ${reviewList(app.reviews)}
+        </article>`;
+    }).join('');
+
+    $('content').innerHTML = notes + totals + cards;
+}
+
+function message(html) { $('content').innerHTML = `<div class="rounded-2xl bg-white border border-brand-100 p-6 max-w-lg">${html}</div>`; }
+
+/* --------------------------------------------------------------- demo data */
+
+function demo() {
+    $('banner').innerHTML = '<div class="rounded-xl bg-burgundy-soft text-burgundy-deep text-sm px-4 py-2 mb-4">Demo data: made-up numbers, to check the layout.</div>';
+    const today = new Date(); const daily = [];
+    for (let n = 90; n >= 1; n--) {
+        const d = new Date(today); d.setDate(d.getDate() - n);
+        const wave = (a, b) => Math.max(0, Math.round(a + b * Math.sin(n / 6) + Math.random() * b));
+        daily.push({ date: d.toISOString().slice(0, 10), apps: {
+            aswtp: { android: { installs: wave(14, 6) }, ios: { downloads: wave(9, 4) }, web: { activeUsers: wave(210, 40) } },
+            earlyBloom: { android: { installs: wave(5, 3) }, ios: { downloads: wave(4, 2) } },
+            idleBible: { android: { installs: wave(3, 2) } },
+        } });
+    }
+    const latest = {
+        updatedAt: new Date().toISOString(),
+        notes: ['Idle Bible: no App Store Connect app for com.idlebible.idleBible.'],
+        apps: {
+            aswtp: { name: 'A Simple Way to Pray',
+                android: { installs7: 98, installs30: 412, activeDevicesLatest: { date: '2026-12-01', value: 2210 }, totalInstallsLatest: { value: 5120 }, rating: { average: 4.86 }, crashRateLatest: { date: '2026-11-30', value: 0.0021 }, anrRateLatest: { date: '2026-11-30', value: 0.0009 } },
+                ios: { downloads7: 61, downloads30: 270, activeDevicesLatest: { date: '2026-11-30', value: 1430 }, rating: { average: 4.9, count: 87 }, crashes30: 4, sessions30: 18200 },
+                web: { activeUsersLatest: { date: '2026-12-01', value: 233 }, activeUsers28: 3110 },
+                reviews: [{ store: 'ios', rating: 5, title: 'Daily prayer, finally', text: 'This has helped me keep the hours. <b>Thank you.</b>', date: '2026-11-29' },
+                          { store: 'android', rating: 4, text: 'Would love a larger text option.', date: '2026-11-27' }] },
+            earlyBloom: { name: 'Early Bloom',
+                android: { installs7: 31, installs30: 140, activeDevicesLatest: { date: '2026-12-01', value: 610 }, rating: { average: 4.7 }, crashRateLatest: { date: '2026-11-30', value: 0.0124 }, anrRateLatest: { date: '2026-11-30', value: 0.0012 } },
+                ios: { downloads7: 24, downloads30: 102, rating: { average: 4.8, count: 22 }, crashes30: 9 } },
+            idleBible: { name: 'Idle Bible',
+                android: { installs7: 18, installs30: 77, activeDevicesLatest: { date: '2026-12-01', value: 205 }, rating: { average: 4.95 }, revenue30: { USD: 307.23 } } },
+        },
+    };
+    $('account').textContent = 'Demo';
+    render(latest, daily);
+}
+
+/* ------------------------------------------------------- sign-in and data */
+
+async function live() {
+    const base = `https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}`;
+    const [{ initializeApp }, auth, fs] = await Promise.all([
+        import(`${base}/firebase-app.js`), import(`${base}/firebase-auth.js`), import(`${base}/firebase-firestore.js`),
+    ]);
+    // Firebase Hosting serves this project's web config at a reserved URL,
+    // so no keys are written into the page.
+    const config = await (await fetch('/__/firebase/init.json')).json();
+    const app = initializeApp(config);
+    const authApi = auth.getAuth(app);
+    const db = fs.getFirestore(app);
+
+    const signIn = () => auth.signInWithPopup(authApi, new auth.GoogleAuthProvider()).catch((e) => message(`<p>Sign-in failed: ${esc(e.message)}</p>`));
+    const signOut = () => auth.signOut(authApi);
+
+    auth.onAuthStateChanged(authApi, async (user) => {
+        if (!user) {
+            $('account').innerHTML = '';
+            message(`<h2 class="font-serif text-xl font-semibold mb-2">Private</h2>
+                     <p class="text-brand-500 mb-4">Sign in to see the metrics.</p>
+                     <button id="signin" class="rounded-lg bg-brand-900 text-brand-50 px-4 py-2 font-semibold">Sign in with Google</button>`);
+            $('signin').onclick = signIn;
+            return;
+        }
+        $('account').innerHTML = `<span>${esc(user.email)}</span><button id="signout" class="underline">Sign out</button>`;
+        $('signout').onclick = signOut;
+        // A token picks up the admin flag when it's renewed, so force that.
+        const token = await user.getIdTokenResult(true);
+        if (token.claims.admin !== true) {
+            message('<p>This account can\'t see the metrics.</p><p class="text-sm text-brand-500 mt-2">The owner grants access with <code>scripts/metrics/grant_admin.py</code>.</p>');
+            return;
+        }
+        try {
+            const latestSnap = await fs.getDoc(fs.doc(db, 'metrics', 'latest'));
+            // The last 90 days by document ID (the date). Not limitToLast:
+            // that needs a descending scan of IDs, which Firestore refuses.
+            const since = new Date(Date.now() - 90 * 86400000).toISOString().slice(0, 10);
+            const q = fs.query(fs.collection(db, 'metricsDaily'),
+                fs.where(fs.documentId(), '>=', fs.doc(db, 'metricsDaily', since)), fs.orderBy(fs.documentId()));
+            const daily = (await fs.getDocs(q)).docs.map((d) => d.data());
+            render(latestSnap.exists() ? latestSnap.data() : null, daily);
+        } catch (e) {
+            message(`<p>Couldn't read the metrics: ${esc(e.message)}</p>`);
+        }
+    });
+}
+
+(DEMO ? Promise.resolve(demo()) : live()).catch((e) => message(`<p>Something went wrong: ${esc(e.message)}</p>`));
+</script>
+</body>
+</html>
