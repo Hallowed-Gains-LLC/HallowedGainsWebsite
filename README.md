@@ -157,15 +157,15 @@ leads to it.
 **When Introit opens to parishes**, three things here are out of date. Each is
 marked `WHEN INTROIT OPENS` in a comment, or is the "Coming Soon" badge:
 
-1. `introit.html`: the "Coming Soon" label in the hero and the line under the
+1. `introit.html`: the "Coming soon" line in the hero and the line under the
    buttons ("Not yet open to parishes").
 2. `introit.html`: the "Coming Soon" section at the foot, which says Introit
    is not taking parishes. Say how a parish starts instead.
-3. `index.html`: the "Coming Soon" badge on the Introit card, the sentence in
-   it that says Introit is not taking parishes yet, and "(coming soon)" in the
-   page's `<meta name="description">`.
+3. `index.html`: Introit's entry under "For churches": its "Coming soon"
+   status line, the sentence that says Introit is not taking parishes yet,
+   and "(coming soon)" in the page's `<meta name="description">`.
 
-The card under it, "Church Web & App Development", is for custom work and
+The entry under it, "Church Web & App Development", is for custom work and
 sends a parish that wants an ordinary website to Introit.
 
 ## Oratio (a card only)
@@ -173,21 +173,55 @@ sends a parish that wants an ordinary website to Introit.
 [Oratio](https://www.oratioprayer.com/) is a Daily Office prayer app we are
 building for Oratio Press LLC, the client and owner; its code is in
 **[Oratio-Press/Oratio-Prayer-App](https://github.com/Oratio-Press/Oratio-Prayer-App)**.
-It is not out yet, so it has no page here: just a card on the home page, among
-the client work, that links out to oratioprayer.com (which has its launch list).
+It is not out yet, so it has no page here: just an entry on the home page,
+under "Work for others", that links out to oratioprayer.com (which has its
+launch list).
 
 - **The words follow Oratio's own**: its site's home and About pages, and the
   client's Messaging Guide (digested in that repo's
   `docs/product/messaging-and-copy.md`). So it is "Prayer Forms", never
   "levels"; no "unlock", "streaks" or "content". Launch dates and platforms
-  are the client's to announce, so the card names neither until their site does.
+  are the client's to announce, so the entry names neither until their site does.
 - **The icon** is `oratio-icon.svg`, a copy of that repo's
   `design/brand/oratio_logo.svg` (the app icon: gold `#E0A74C` cross and book
   on burgundy `#620E1B`). If the icon changes there, copy it again.
 
-**When Oratio launches**, update the card in `index.html` (it is marked
-"In Development"): the badge, the sentence that says it isn't out yet, and
-the link if it should go to the app stores or a page here instead.
+**When Oratio launches**, update its entry in `index.html` (its status line
+reads "In development, for Oratio Press"): that line, the sentence that says
+it isn't out yet, and the link if it should go to the app stores or a page
+here instead.
+
+## Design notes
+
+The pages share one look, set in each page's `tailwind.config` (there is no
+build step, so every page carries its own copy: change all of them together).
+
+- **Colors.** Dark brown `brand-900`, ivory `brand-50`, burgundy `brand-800`
+  for buttons, gold for rules and accents. Secondary text is `brand-500`
+  (`#715F4E`), which passes WCAG AA (4.5:1) on every light surface here. It
+  was `#8A7866` until December 2026, which failed (3.8:1 on ivory). Gold
+  text belongs on the dark brown only: on ivory it is 2.7:1.
+- **Type.** Playfair Display for headings and the wordmark, Inter for text.
+- **What we avoid**, because it makes a site look generated rather than made
+  (the `ai-ui-trope-fixer` skill in Hallowed-Gains-LLC/claude-skills lists
+  them):
+  - small uppercase letter-spaced labels above headings;
+  - one gold word in a heading;
+  - icons in tinted squares beside every feature;
+  - a box around every block;
+  - hover lifts and pills.
+
+  Status ("Coming soon", "Free on the web, Google Play and the App Store")
+  is a plain line under an app's name.
+- **The home page** lists the apps as rows grouped by who they're for (For
+  prayer, For expecting families, Games, For churches), then "Work for
+  others" for client projects. To add an app, copy a row in its group: icon,
+  name, status line, one or two short paragraphs, and the link text.
+- **Motion.** One animation on the whole site: on the home page, a pen nib
+  draws the gold line under the heading, once (GSAP 3.13 with DrawSVG and
+  MotionPath, pinned on jsdelivr, at the bottom of `index.html`). Visitors who
+  ask their system for reduced motion, or whose browser doesn't run it, see
+  the line already drawn. Add motion only where it explains something.
 
 ## Google Analytics
 
