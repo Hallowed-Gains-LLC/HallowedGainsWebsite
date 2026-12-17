@@ -4,16 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hallowed Gains LLC</title>
-    <meta name="description" content="Hallowed Gains LLC builds free confessional Lutheran tools for prayer and study, including A Simple Way to Pray and Idle Bible, plus Introit, websites for Lutheran parishes (coming soon).">
+    <meta name="description" content="Hallowed Gains LLC is a confessional Lutheran software company: A Simple Way to Pray, Early Bloom, Idle Bible and Hearthstead, Introit websites for Lutheran parishes (coming soon), and apps and sites for other ministries.">
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="HallowedGains_Logo_Lettermark_Gold.png">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-    
+
     <script>
         tailwind.config = {
             theme: {
@@ -27,7 +25,7 @@
                             50: '#F7F3E3',   // ivory
                             100: '#EDE4CC',  // warm ivory (borders / subtle bg)
                             200: '#DED2B2',  // warm ivory hover
-                            500: '#8A7866',  // warm muted brown (secondary text)
+                            500: '#715F4E',  // warm muted brown (secondary text); 4.8:1 or better on every light surface here
                             800: '#65342F',  // burgundy red (accent / hover)
                             900: '#322E2C',  // dark brown/black (headings / dark bg)
                         },
@@ -50,6 +48,12 @@
             }
         }
     </script>
+    <style>
+        /* An app's row in the lists below: its name darkens on hover, the
+           row itself doesn't move (no lift, no shadow). */
+        .entry:hover .entry-name { color: #65342F; }
+        .entry:focus-visible { outline: 2px solid #65342F; outline-offset: 6px; border-radius: 4px; }
+    </style>
     <!-- Google Analytics (see /analytics.js) -->
     <script src="/analytics.js" async></script>
 </head>
@@ -59,23 +63,23 @@
     <div class="h-1 bg-gold w-full"></div>
 
     <!-- Header -->
-    <header class="bg-brand-900 shadow-lg sticky top-0 z-50 border-b border-gold/40">
+    <header class="bg-brand-900 sticky top-0 z-50 border-b border-gold/40">
         <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
-            <div class="flex items-center gap-2 text-brand-50 font-serif font-semibold text-xl tracking-tight">
-                <img src="HallowedGains_Logo_Lettermark_Gold.png" alt="Hallowed Gains Logo" class="h-9 w-auto object-contain">
+            <a href="/" class="flex items-center gap-2 text-brand-50 font-serif font-semibold text-xl tracking-tight">
+                <img src="HallowedGains_Logo_Lettermark_Gold.png" alt="" class="h-9 w-auto object-contain">
                 Hallowed Gains LLC
-            </div>
+            </a>
             <!-- Desktop Nav -->
-            <nav class="hidden sm:block">
-                <ul class="flex gap-6 text-sm font-medium text-brand-50/70">
+            <nav class="hidden sm:block" aria-label="Main">
+                <ul class="flex items-center gap-6 text-sm font-medium text-brand-50/80">
+                    <li><a href="#apps" class="hover:text-gold transition-colors">Apps</a></li>
+                    <li><a href="#churches" class="hover:text-gold transition-colors">Church websites</a></li>
                     <li><a href="#about" class="hover:text-gold transition-colors">About</a></li>
-                    <li><a href="#projects" class="hover:text-gold transition-colors">Our Projects</a></li>
-                    <li><a href="#contact" class="hover:text-gold transition-colors">Contact</a></li>
                     <li><a href="https://buy.stripe.com/7sY14pa5Kdsh3lLbQm87K00" target="_blank" rel="noopener noreferrer" class="bg-brand-800 text-brand-50 px-4 py-1.5 rounded-full border border-gold/60 hover:bg-gold hover:text-brand-900 transition-colors">Donate</a></li>
                 </ul>
             </nav>
             <!-- Mobile Hamburger -->
-            <button id="menu-btn" class="sm:hidden flex flex-col gap-1.5 p-1" aria-label="Toggle navigation" aria-expanded="false">
+            <button id="menu-btn" class="sm:hidden flex flex-col gap-1.5 p-2 -mr-2" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-menu">
                 <span id="bar1" class="block w-6 h-0.5 bg-brand-50 transition-all duration-300 origin-center"></span>
                 <span id="bar2" class="block w-6 h-0.5 bg-brand-50 transition-all duration-300"></span>
                 <span id="bar3" class="block w-6 h-0.5 bg-brand-50 transition-all duration-300 origin-center"></span>
@@ -83,9 +87,10 @@
         </div>
         <!-- Mobile Menu -->
         <div id="mobile-menu" class="sm:hidden hidden border-t border-gold/30 bg-brand-900 px-6 py-4">
-            <ul class="flex flex-col gap-1 text-sm font-medium text-brand-50/80">
+            <ul class="flex flex-col gap-1 text-base font-medium text-brand-50/85">
+                <li><a href="#apps" onclick="closeMenu()" class="hover:text-gold transition-colors block py-2">Apps</a></li>
+                <li><a href="#churches" onclick="closeMenu()" class="hover:text-gold transition-colors block py-2">Church websites</a></li>
                 <li><a href="#about" onclick="closeMenu()" class="hover:text-gold transition-colors block py-2">About</a></li>
-                <li><a href="#projects" onclick="closeMenu()" class="hover:text-gold transition-colors block py-2">Our Projects</a></li>
                 <li><a href="#contact" onclick="closeMenu()" class="hover:text-gold transition-colors block py-2">Contact</a></li>
                 <li><a href="https://buy.stripe.com/7sY14pa5Kdsh3lLbQm87K00" target="_blank" rel="noopener noreferrer" onclick="closeMenu()" class="inline-block mt-1 bg-brand-800 text-brand-50 px-4 py-2 rounded-full border border-gold/60 hover:bg-gold hover:text-brand-900 transition-colors text-center">Donate</a></li>
             </ul>
@@ -94,372 +99,322 @@
 
     <!-- Main Content -->
     <main class="flex-grow">
-        
-        <!-- Hero Section -->
-        <section class="bg-brand-900 text-brand-50 border-b-2 border-gold/70 relative overflow-hidden">
-            <div class="max-w-5xl mx-auto px-6 py-20 md:py-32 text-center relative z-10">
-                <span class="inline-block text-xs font-semibold uppercase tracking-[0.25em] text-gold mb-5">A Confessional Lutheran Software Company</span>
-                <h1 class="font-serif text-4xl md:text-6xl font-bold text-brand-50 mb-6 leading-tight">
-                    Spiritual Disciplines, <br class="hidden md:block" /><span class="text-gold">Simplified.</span>
+
+        <!-- Opening: who we are and the one thing to do next. The gold line
+             under the heading is drawn by a pen nib on load (GSAP, bottom of
+             the page); without motion or script it is simply there. -->
+        <section class="bg-brand-900 text-brand-50 border-b-2 border-gold/70">
+            <div class="max-w-5xl mx-auto px-6 pt-14 pb-16 md:pt-24 md:pb-24">
+                <h1 class="font-serif text-[2.6rem] leading-[1.08] md:text-7xl md:leading-[1.04] font-bold text-brand-50 max-w-3xl">
+                    Spiritual Disciplines, Simplified.
                 </h1>
-                <p class="text-lg md:text-xl text-brand-50/75 max-w-2xl mx-auto mb-10 leading-relaxed">
-                    We make free tools for prayer and study, and build websites for Lutheran churches. Simple software that stays out of your way.
+                <svg class="block w-full max-w-md md:max-w-xl h-auto mt-3 mb-8 overflow-visible" viewBox="0 0 600 44" aria-hidden="true" focusable="false">
+                    <path id="ink" d="M4 30 C 110 14, 230 38, 360 24 S 540 14, 572 20" fill="none" stroke="#AF9164" stroke-width="3.2" stroke-linecap="round"/>
+                    <!-- A pen nib, its tip on the line's end -->
+                    <g id="nib" transform="translate(572 20)">
+                        <path d="M0 0 L5 -15 L13 -27 L21 -21 L13 -9 Z" fill="#EDE4CC"/>
+                        <path d="M0 0 L9 -15" stroke="#322E2C" stroke-width="1.4" stroke-linecap="round"/>
+                        <circle cx="10" cy="-16" r="1.8" fill="#322E2C"/>
+                    </g>
+                </svg>
+                <p class="text-lg md:text-xl text-brand-50/80 max-w-2xl mb-9 leading-relaxed">
+                    We're a confessional Lutheran software company. We make apps for prayer, for families and for play, build websites for churches, and build for other ministries too: simple software that stays out of your way.
                 </p>
-                <a href="#projects" class="inline-flex items-center gap-2 bg-brand-800 text-brand-50 px-7 py-3 rounded-full font-medium border border-gold/60 hover:bg-gold hover:text-brand-900 hover:border-gold transition-colors shadow-lg">
-                    View Our Work
-                    <i data-lucide="arrow-down" class="w-4 h-4"></i>
-                </a>
+                <div class="flex flex-wrap items-center gap-x-7 gap-y-4">
+                    <a href="#apps" class="inline-flex items-center bg-brand-800 text-brand-50 px-7 py-3 rounded-full font-semibold border border-gold/60 hover:bg-gold hover:text-brand-900 hover:border-gold transition-colors">
+                        See our apps
+                    </a>
+                    <a href="#churches" class="text-brand-50/85 font-medium underline underline-offset-4 decoration-gold/70 hover:text-gold transition-colors">
+                        Websites for churches
+                    </a>
+                </div>
             </div>
         </section>
 
-        <!-- Projects Section -->
-        <section id="projects" class="bg-white py-20 border-y border-brand-100">
+        <!-- Apps, grouped by who they're for. Each app is a row, not a card:
+             the icon, the name, what it is, where to get it. -->
+        <section id="apps" class="bg-white py-16 md:py-24 border-b border-brand-100 scroll-mt-20">
             <div class="max-w-5xl mx-auto px-6">
-                <div class="text-center mb-16">
-                    <h2 class="font-serif text-3xl font-bold text-brand-900 mb-4">Our Projects</h2>
-                    <p class="text-brand-500 max-w-xl mx-auto">What we've built so far, and what we're building next.</p>
-                </div>
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-brand-900 mb-3">Our apps</h2>
+                <p class="text-brand-500 max-w-xl mb-12 md:mb-16">What we've built so far, and what we're building next.</p>
 
-                <!-- ASWTP Card -->
-                <a href="/a-simple-way-to-pray" class="block max-w-3xl mx-auto bg-brand-50 rounded-2xl p-8 md:p-12 border border-brand-100 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
-                    <div class="flex flex-col md:flex-row gap-8 items-start md:items-center">
-                        <div class="bg-white p-4 rounded-xl shadow-sm border border-brand-100 flex-shrink-0 flex items-center justify-center">
-                            <img src="aswtp-favicon.ico" alt="A Simple Way To Pray Logo" class="w-12 h-12 object-contain">
-                        </div>
-                        <div class="flex-grow">
-                            <div class="flex items-center gap-3 mb-2">
-                                <h3 class="font-serif text-2xl font-bold text-brand-900">A Simple Way to Pray</h3>
-                                <span class="bg-gold-soft text-gold-deep text-xs font-semibold px-2.5 py-0.5 rounded-full border border-gold/40">100% Free</span>
+                <div class="grid md:grid-cols-[11rem_1fr] gap-x-12">
+
+                    <!-- For prayer -->
+                    <h3 class="font-serif text-lg font-semibold text-gold-deep pt-6 border-t border-brand-100">For prayer</h3>
+                    <div class="md:border-t border-brand-100 pb-4">
+                        <!-- ASWTP -->
+                        <a href="/a-simple-way-to-pray" class="entry block py-6">
+                            <div class="flex items-center gap-4 mb-3">
+                                <img src="aswtp-favicon.ico" alt="" class="w-14 h-14 flex-shrink-0 rounded-xl border border-brand-100 bg-white p-1.5 object-contain">
+                                <div>
+                                    <p class="entry-name font-serif text-2xl font-bold text-brand-900 transition-colors">A Simple Way to Pray</p>
+                                    <p class="text-sm font-medium text-gold-deep mt-0.5">Free on the web, Google Play and the App Store</p>
+                                </div>
                             </div>
-                            <p class="text-brand-500 mb-4 leading-relaxed">
-                                A guided prayer app built on Martin Luther's letter of the same name. It includes daily prayer offices, a catechism memorization tool, and a prayer wall where users submit and pray over real requests from the community.
-                            </p>
-                            <p class="text-brand-500 mb-6 leading-relaxed">
-                                Available on the web, on Google Play, and on the App Store. Free, with no subscriptions or paywalls.
-                            </p>
-                            <span class="inline-flex items-center gap-2 text-brand-900 font-semibold">
-                                Learn more &amp; get the app
-                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                            </span>
-                        </div>
+                            <div class="md:pl-[4.5rem]">
+                                <p class="text-brand-500 leading-relaxed max-w-2xl">
+                                A guided prayer app built on Martin Luther's letter of the same name. It includes daily prayer offices, a catechism memorization tool, and a prayer wall where users submit and pray over real requests from the community. Free, with no subscriptions or paywalls.
+                                </p>
+                                <p class="mt-3 font-semibold text-brand-900 underline underline-offset-4 decoration-brand-100">Learn more and get the app</p>
+                            </div>
+                        </a>
                     </div>
-                </a>
 
-                <!-- Early Bloom Card -->
-                <a href="/early-bloom" class="block max-w-3xl mx-auto mt-8 bg-brand-50 rounded-2xl p-8 md:p-12 border border-brand-100 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
-                    <div class="flex flex-col md:flex-row gap-8 items-start md:items-center">
-                        <div class="bg-white p-4 rounded-xl shadow-sm border border-brand-100 flex-shrink-0 flex items-center justify-center w-20 h-20">
-                            <img src="early-bloom-icon.png" alt="Early Bloom Icon" class="w-12 h-12 object-contain rounded-lg">
-                        </div>
-                        <div class="flex-grow">
-                            <div class="flex flex-wrap items-center gap-3 mb-2">
-                                <h3 class="font-serif text-2xl font-bold text-brand-900">Early Bloom</h3>
-                                <span class="bg-gold-soft text-gold-deep text-xs font-semibold px-2.5 py-0.5 rounded-full border border-gold/40">100% Free</span>
+                    <!-- For expecting families -->
+                    <h3 class="font-serif text-lg font-semibold text-gold-deep pt-6 border-t border-brand-100">For expecting families</h3>
+                    <div class="md:border-t border-brand-100 pb-4">
+                        <!-- Early Bloom -->
+                        <a href="/early-bloom" class="entry block py-6">
+                            <div class="flex items-center gap-4 mb-3">
+                                <img src="early-bloom-icon.png" alt="" class="w-14 h-14 flex-shrink-0 rounded-xl object-cover">
+                                <div>
+                                    <p class="entry-name font-serif text-2xl font-bold text-brand-900 transition-colors">Early Bloom</p>
+                                    <p class="text-sm font-medium text-gold-deep mt-0.5">Free on Google Play and the App Store</p>
+                                </div>
                             </div>
-                            <p class="text-brand-500 mb-4 leading-relaxed">
+                            <div class="md:pl-[4.5rem]">
+                                <p class="text-brand-500 leading-relaxed max-w-2xl">
                                 An Android and iPhone app for families whose baby may arrive early. It follows the pregnancy week by week, tracks baby's growth, scans and medicines, and switches to NICU and corrected-age guidance once the baby is born.
-                            </p>
-                            <p class="text-brand-500 mb-6 leading-relaxed">
+                                </p>
+                                <p class="text-brand-500 leading-relaxed max-w-2xl mt-3">
                                 It includes a journal with a report to email to your care team, baby care tools for after the birth, home screen widgets, and a private family feed with photos.
-                                Available on Google Play and the App Store.
-                            </p>
-                            <span class="inline-flex items-center gap-2 text-brand-900 font-semibold">
-                                Learn more &amp; get the app
-                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                            </span>
-                        </div>
-                    </div>
-                </a>
-
-                <!-- Idle Bible Card -->
-                <a href="/idle-bible" class="block max-w-3xl mx-auto mt-8 bg-brand-50 rounded-2xl p-8 md:p-12 border border-brand-100 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
-                    <div class="flex flex-col md:flex-row gap-8 items-start md:items-center">
-                        <div class="bg-white p-4 rounded-xl shadow-sm border border-brand-100 flex-shrink-0 flex items-center justify-center w-20 h-20">
-                            <img src="idle-bible-icon.png" alt="Idle Bible Icon" class="w-12 h-12 object-contain rounded-lg">
-                        </div>
-                        <div class="flex-grow">
-                            <div class="flex flex-wrap items-center gap-3 mb-2">
-                                <h3 class="font-serif text-2xl font-bold text-brand-900">Idle Bible</h3>
-                                <span class="bg-gold-soft text-gold-deep text-xs font-semibold px-2.5 py-0.5 rounded-full border border-gold/40">Android &amp; iPhone</span>
+                                </p>
+                                <p class="mt-3 font-semibold text-brand-900 underline underline-offset-4 decoration-brand-100">Learn more and get the app</p>
                             </div>
-                            <p class="text-brand-500 mb-4 leading-relaxed">
+                        </a>
+                    </div>
+
+                    <!-- Games -->
+                    <h3 class="font-serif text-lg font-semibold text-gold-deep pt-6 border-t border-brand-100">Games</h3>
+                    <div class="md:border-t border-brand-100 pb-4">
+                        <!-- Idle Bible -->
+                        <a href="/idle-bible" class="entry block py-6">
+                            <div class="flex items-center gap-4 mb-3">
+                                <img src="idle-bible-icon.png" alt="" class="w-14 h-14 flex-shrink-0 rounded-xl object-cover">
+                                <div>
+                                    <p class="entry-name font-serif text-2xl font-bold text-brand-900 transition-colors">Idle Bible</p>
+                                    <p class="text-sm font-medium text-gold-deep mt-0.5">On Google Play and the App Store</p>
+                                </div>
+                            </div>
+                            <div class="md:pl-[4.5rem]">
+                                <p class="text-brand-500 leading-relaxed max-w-2xl">
                                 Journey through the whole Bible, from <em>"In the beginning"</em> to <em>"Amen,"</em> in a handcrafted pixel-art idle game. Raise the great landmarks of Scripture across three chapters: the Old Covenant, the Life of Christ, and Spreading the Word from Jerusalem to Rome.
-                            </p>
-                            <p class="text-brand-500 mb-6 leading-relaxed">
-                                A premium game with a true ending: no ads and no in-app purchases, ever. It includes 45 narrated KJV Scripture readings and a 365-day reading plan. Available now on Google Play and the App Store.
-                            </p>
-                            <span class="inline-flex items-center gap-2 text-brand-900 font-semibold">
-                                Learn more &amp; get the game
-                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                            </span>
-                        </div>
-                    </div>
-                </a>
-
-                <!-- Hearthstead Card
-                     "Coming Soon" until the game is in the stores; the game
-                     itself, at /games/hearthstead, is behind a password
-                     until then. -->
-                <a href="/hearthstead" class="block max-w-3xl mx-auto mt-8 bg-brand-50 rounded-2xl p-8 md:p-12 border border-brand-100 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
-                    <div class="flex flex-col md:flex-row gap-8 items-start md:items-center">
-                        <div class="bg-white p-4 rounded-xl shadow-sm border border-brand-100 flex-shrink-0 flex items-center justify-center w-20 h-20">
-                            <img src="hearthstead-icon.png" alt="Hearthstead Icon" class="w-12 h-12 object-contain rounded-lg">
-                        </div>
-                        <div class="flex-grow">
-                            <div class="flex flex-wrap items-center gap-3 mb-2">
-                                <h3 class="font-serif text-2xl font-bold text-brand-900">Hearthstead: Before Winter</h3>
-                                <span class="bg-gold-soft text-gold-deep text-xs font-semibold px-2.5 py-0.5 rounded-full border border-gold/40">Coming Soon</span>
+                                </p>
+                                <p class="text-brand-500 leading-relaxed max-w-2xl mt-3">
+                                A premium game with a true ending: no ads and no in-app purchases, ever. It includes 45 narrated KJV Scripture readings and a 365-day reading plan.
+                                </p>
+                                <p class="mt-3 font-semibold text-brand-900 underline underline-offset-4 decoration-brand-100">Learn more and get the game</p>
                             </div>
-                            <p class="text-brand-500 mb-4 leading-relaxed">
+                        </a>
+                        <!-- Hearthstead: "Coming soon" until the game is in the
+                             stores; the game itself, at /games/hearthstead, is
+                             behind a password until then. -->
+                        <a href="/hearthstead" class="entry block py-6 border-t border-brand-100">
+                            <div class="flex items-center gap-4 mb-3">
+                                <img src="hearthstead-icon.png" alt="" class="w-14 h-14 flex-shrink-0 rounded-xl object-cover">
+                                <div>
+                                    <p class="entry-name font-serif text-2xl font-bold text-brand-900 transition-colors">Hearthstead: Before Winter</p>
+                                    <p class="text-sm font-medium text-gold-deep mt-0.5">Coming soon to iPhone and Android</p>
+                                </div>
+                            </div>
+                            <div class="md:pl-[4.5rem]">
+                                <p class="text-brand-500 leading-relaxed max-w-2xl">
                                 Cast out of their homeland, five families reach an empty valley with one cart of supplies. Fell timber, raise houses, find food and lay in firewood before winter, in a 3D survival town-builder made for a phone.
-                            </p>
-                            <p class="text-brand-500 mb-6 leading-relaxed">
-                                Two stories to play through: <em>The Exiles of Carrow</em>, and <em>The Saxon Settlement, 1839</em>, which follows the Saxon Lutheran emigration to Missouri. A premium game with no ads and no in-app purchases. Coming soon to iPhone and Android.
-                            </p>
-                            <span class="inline-flex items-center gap-2 text-brand-900 font-semibold">
-                                Learn more
-                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                            </span>
-                        </div>
-                    </div>
-                </a>
-
-                <!-- Introit Card
-                     Websites for Lutheran parishes: its own site is introit.church,
-                     and /introit here is the short account of it. "Coming Soon"
-                     until it takes parishes; see "Introit" in the README. -->
-                <a href="/introit" class="block max-w-3xl mx-auto mt-8 bg-brand-50 rounded-2xl p-8 md:p-12 border border-brand-100 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
-                    <div class="flex flex-col md:flex-row gap-8 items-start md:items-center">
-                        <div class="bg-white p-4 rounded-xl shadow-sm border border-brand-100 flex-shrink-0 flex items-center justify-center w-20 h-20">
-                            <img src="introit-icon.svg" alt="Introit's mark: a cross above an arched door" class="w-12 h-12 object-contain rounded-lg">
-                        </div>
-                        <div class="flex-grow">
-                            <div class="flex flex-wrap items-center gap-3 mb-2">
-                                <h3 class="font-serif text-2xl font-bold text-brand-900">Introit</h3>
-                                <span class="bg-gold-soft text-gold-deep text-xs font-semibold px-2.5 py-0.5 rounded-full border border-gold/40">Coming Soon</span>
+                                </p>
+                                <p class="text-brand-500 leading-relaxed max-w-2xl mt-3">
+                                Two stories to play through: <em>The Exiles of Carrow</em>, and <em>The Saxon Settlement, 1839</em>, which follows the Saxon Lutheran emigration to Missouri. A premium game with no ads and no in-app purchases.
+                                </p>
+                                <p class="mt-3 font-semibold text-brand-900 underline underline-offset-4 decoration-brand-100">Learn more</p>
                             </div>
-                            <p class="text-brand-500 mb-4 leading-relaxed">
+                        </a>
+                    </div>
+
+                    <!-- For churches -->
+                    <h3 id="churches" class="font-serif text-lg font-semibold text-gold-deep pt-6 border-t border-brand-100 scroll-mt-24">For churches</h3>
+                    <div class="md:border-t border-brand-100">
+                        <!-- Introit: websites for Lutheran parishes; its own site is
+                             introit.church, and /introit here is the short account
+                             of it. "Coming soon" until it takes parishes; see
+                             "Introit" in the README. -->
+                        <a href="/introit" class="entry block py-6">
+                            <div class="flex items-center gap-4 mb-3">
+                                <img src="introit-icon.svg" alt="" class="w-14 h-14 flex-shrink-0 rounded-xl object-contain">
+                                <div>
+                                    <p class="entry-name font-serif text-2xl font-bold text-brand-900 transition-colors">Introit</p>
+                                    <p class="text-sm font-medium text-gold-deep mt-0.5">Coming soon</p>
+                                </div>
+                            </div>
+                            <div class="md:pl-[4.5rem]">
+                                <p class="text-brand-500 leading-relaxed max-w-2xl">
                                 Websites for Lutheran parishes. A site that keeps the Church Year, tells a visitor the service times, which door, and whether they may commune, and can be kept up by the parish office with no code.
-                            </p>
-                            <p class="text-brand-500 mb-6 leading-relaxed">
+                                </p>
+                                <p class="text-brand-500 leading-relaxed max-w-2xl mt-3">
                                 No tracking, no advertising, and no script on the page. Introit is not taking parishes yet; its own site is at introit.church.
-                            </p>
-                            <span class="inline-flex items-center gap-2 text-brand-900 font-semibold">
-                                Learn more
-                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                            </span>
-                        </div>
-                    </div>
-                </a>
-
-                <!-- LCMS Church Web Services Card -->
-                <div class="max-w-3xl mx-auto mt-8 bg-brand-50 rounded-2xl p-8 md:p-12 border border-brand-100 shadow-sm transition-all duration-300 hover:-translate-y-1">
-                    <div class="flex flex-col md:flex-row gap-8 items-start md:items-center">
-                        <div class="bg-white p-4 rounded-xl shadow-sm border border-brand-100 flex-shrink-0 flex items-center justify-center w-20 h-20">
-                            <i data-lucide="church" class="w-8 h-8 text-brand-800"></i>
-                        </div>
-                        <div class="flex-grow">
-                            <div class="flex items-center gap-3 mb-2">
-                                <h3 class="font-serif text-2xl font-bold text-brand-900">Church Web & App Development</h3>
-                                <span class="bg-burgundy-soft text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full border border-brand-800/30">Service</span>
+                                </p>
+                                <p class="mt-3 font-semibold text-brand-900 underline underline-offset-4 decoration-brand-100">Learn more</p>
                             </div>
-                            <p class="text-brand-500 mb-4 leading-relaxed">
-                                We build custom websites and apps for LCMS congregations and church-affiliated programs: resource hubs, ministry tools, and whatever a parish website does not cover.
-                            </p>
-                            <p class="text-brand-500 leading-relaxed">
-                                For a parish's own website, see <a href="/introit" class="text-brand-800 font-semibold underline underline-offset-2 hover:text-brand-500 transition-colors">Introit</a>. For something custom, get in touch and we'll talk through what would fit.
-                            </p>
-                            <a href="/contact.html" class="inline-flex items-center gap-2 mt-5 text-brand-900 font-semibold hover:text-brand-500 transition-colors">
-                                Inquire about your project
-                                <i data-lucide="mail" class="w-4 h-4"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Oratio Card
-                     A Daily Office prayer app we are building for Oratio Press (the
-                     client; the code is Oratio-Press/Oratio-Prayer-App). It is not out
-                     yet, so the card links to its own site (with its launch list) and
-                     has no page here. "In Development" until it launches; see
-                     "Oratio" in the README. -->
-                <div class="max-w-3xl mx-auto mt-8 bg-brand-50 rounded-2xl p-8 md:p-12 border border-brand-100 shadow-sm transition-all duration-300 hover:-translate-y-1">
-                    <div class="flex flex-col md:flex-row gap-8 items-start md:items-center">
-                        <div class="bg-white p-4 rounded-xl shadow-sm border border-brand-100 flex-shrink-0 flex items-center justify-center w-20 h-20">
-                            <img src="oratio-icon.svg" alt="Oratio icon: a gold cross above an open book" class="w-12 h-12 object-contain rounded-lg">
-                        </div>
-                        <div class="flex-grow">
-                            <div class="flex flex-wrap items-center gap-3 mb-2">
-                                <h3 class="font-serif text-2xl font-bold text-brand-900">Oratio</h3>
-                                <span class="bg-burgundy-soft text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full border border-brand-800/30">In Development</span>
-                            </div>
-                            <p class="text-brand-500 mb-4 leading-relaxed">
-                                A prayer app for praying Scripture through the historic Daily Office, rooted in confessional Lutheran Christianity. It offers five Prayer Forms, from Scripture and prayer after Luther's Simple Way to Pray to the full Daily Office, following the Church Year and the historic One-Year Lectionary, with short notes that explain each part as you pray.
-                            </p>
-                            <p class="text-brand-500 mb-6 leading-relaxed">
-                                We're building Oratio for Oratio Press, its publisher. It isn't out yet; its site has a launch list for news.
-                            </p>
-                            <a href="https://www.oratioprayer.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-brand-900 font-semibold hover:text-brand-500 transition-colors">
-                                Visit OratioPrayer.com
-                                <i data-lucide="external-link" class="w-4 h-4"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- On The Line + Lutheran Institute of Theology Card
-                     One ministry, two sites, so they share a card. The On The Line
-                     icon leads, with the LIT icon as a corner badge. -->
-                <div class="max-w-3xl mx-auto mt-8 bg-brand-50 rounded-2xl p-8 md:p-12 border border-brand-100 shadow-sm transition-all duration-300 hover:-translate-y-1">
-                    <div class="flex flex-col md:flex-row gap-8 items-start md:items-center">
-                        <div class="relative flex-shrink-0">
-                            <div class="bg-white p-4 rounded-xl shadow-sm border border-brand-100 flex items-center justify-center w-20 h-20">
-                                <img src="on-the-line-icon.svg" alt="On The Line Logo" class="w-12 h-12 object-contain">
-                            </div>
-                            <div class="absolute -bottom-3 -right-3 bg-white p-1.5 rounded-lg shadow-sm border border-brand-100">
-                                <img src="LIT%20icon.png" alt="Lutheran Institute of Theology Logo" class="w-7 h-7 object-contain">
-                            </div>
-                        </div>
-                        <div class="flex-grow">
-                            <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-2">
-                                <h3 class="font-serif text-2xl font-bold text-brand-900">On The Line &amp; Lutheran Institute of Theology</h3>
-                                <span class="bg-burgundy-soft text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full border border-brand-800/30">Contracted Work</span>
-                            </div>
-                            <p class="text-brand-500 mb-4 leading-relaxed">
-                                On The Line is a long-form podcast bringing confessional Lutheran theology to the world through in-depth conversations with theologians, scholars, and church leaders. Its Lutheran Institute of Theology offers seminary-calibre courses for households and whole congregations.
-                            </p>
-                            <p class="text-brand-500 mb-6 leading-relaxed">
-                                We rebuilt both websites, giving the podcast and the school a cleaner, faster online home.
-                            </p>
-                            <div class="flex flex-wrap gap-x-6 gap-y-3">
-                                <a href="https://ontheline.net/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-brand-900 font-semibold hover:text-brand-500 transition-colors">
-                                    Visit OnTheLine.net
-                                    <i data-lucide="external-link" class="w-4 h-4"></i>
-                                </a>
-                                <a href="https://lutheraninstitute.org/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-brand-900 font-semibold hover:text-brand-500 transition-colors">
-                                    Visit LutheranInstitute.org
-                                    <i data-lucide="external-link" class="w-4 h-4"></i>
-                                </a>
+                        </a>
+                        <!-- Church web and app development (a service) -->
+                        <div class="py-6 border-t border-brand-100">
+                            <div class="md:pl-[4.5rem]">
+                                <p class="font-serif text-2xl font-bold text-brand-900">Church Web &amp; App Development</p>
+                                <p class="text-sm font-medium text-gold-deep mt-0.5 mb-3">A service we offer</p>
+                                <p class="text-brand-500 leading-relaxed max-w-2xl">
+                                    We build custom websites and apps for LCMS congregations and church-affiliated programs: resource hubs, ministry tools, and whatever a parish website does not cover.
+                                </p>
+                                <p class="text-brand-500 leading-relaxed max-w-2xl mt-3">
+                                    For a parish's own website, see <a href="/introit" class="text-brand-800 font-semibold underline underline-offset-2 hover:text-brand-900 transition-colors">Introit</a>. For something custom, get in touch and we'll talk through what would fit.
+                                </p>
+                                <a href="/contact.html" class="inline-block mt-3 font-semibold text-brand-900 underline underline-offset-4 decoration-gold hover:text-brand-800 transition-colors">Inquire about your project</a>
                             </div>
                         </div>
                     </div>
                 </div>
-
-                <!-- Memento 70 Card -->
-                <div class="max-w-3xl mx-auto mt-8 bg-brand-50 rounded-2xl p-8 md:p-12 border border-brand-100 shadow-sm transition-all duration-300 hover:-translate-y-1">
-                    <div class="flex flex-col md:flex-row gap-8 items-start md:items-center">
-                        <div class="bg-white p-4 rounded-xl shadow-sm border border-brand-100 flex-shrink-0 flex items-center justify-center w-20 h-20">
-                            <img src="memento70-logo.png" alt="Memento 70 Logo" class="w-12 h-12 object-contain">
-                        </div>
-                        <div class="flex-grow">
-                            <div class="flex items-center gap-3 mb-2">
-                                <h3 class="font-serif text-2xl font-bold text-brand-900">Memento 70</h3>
-                                <span class="bg-burgundy-soft text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full border border-brand-800/30">Now Maintaining</span>
-                            </div>
-                            <p class="text-brand-500 mb-4 leading-relaxed">
-                                We now maintain Memento70.com, the online home of Memento: a year-round devotional movement calling men to spiritual discipline through prayer, Scripture, fasting, and fraternity.
-                            </p>
-                            <p class="text-brand-500 mb-6 leading-relaxed">
-                                We didn't build the original site, but we're glad to steward it: cleaning it up and adding features for the men who use it.
-                            </p>
-                            <a href="https://memento70.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-brand-900 font-semibold hover:text-brand-500 transition-colors">
-                                Visit Memento70.com
-                                <i data-lucide="external-link" class="w-4 h-4"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
             </div>
         </section>
 
-        <!-- Support Section -->
-        <section id="support" class="max-w-5xl mx-auto px-6 py-20">
-            <div class="max-w-md mx-auto text-center">
-                <div class="bg-brand-900 p-8 rounded-2xl border border-gold/50 shadow-xl">
-                    <div class="flex justify-center mb-4">
-                        <div class="bg-brand-800 p-3 rounded-xl border border-gold/50">
-                            <i data-lucide="heart" class="w-6 h-6 text-gold"></i>
+        <!-- Work for others: client projects, each with its own site. -->
+        <section id="work" class="py-16 md:py-24 border-b border-brand-100">
+            <div class="max-w-5xl mx-auto px-6">
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-brand-900 mb-3">Work for others</h2>
+                <p class="text-brand-500 max-w-xl mb-10">Apps and sites we build or keep for other ministries.</p>
+
+                <div class="grid md:grid-cols-2 gap-x-14 gap-y-14">
+                    <!-- Oratio: a Daily Office prayer app we are building for Oratio
+                         Press (the client; the code is Oratio-Press/Oratio-Prayer-App).
+                         It is not out yet, so it links to its own site (with its
+                         launch list) and has no page here. "In development" until
+                         it launches; see "Oratio" in the README. -->
+                    <div>
+                        <img src="oratio-icon.svg" alt="" class="w-12 h-12 rounded-lg mb-4">
+                        <h3 class="font-serif text-xl font-bold text-brand-900">Oratio</h3>
+                        <p class="text-sm font-medium text-gold-deep mt-0.5 mb-3">In development, for Oratio Press</p>
+                        <p class="text-brand-500 leading-relaxed text-[15px]">
+                            A prayer app for praying Scripture through the historic Daily Office, rooted in confessional Lutheran Christianity. It offers five Prayer Forms, from Scripture and prayer after Luther's Simple Way to Pray to the full Daily Office, following the Church Year and the historic One-Year Lectionary, with short notes that explain each part as you pray.
+                        </p>
+                        <p class="text-brand-500 leading-relaxed text-[15px] mt-3">
+                            We're building Oratio for Oratio Press, its publisher. It isn't out yet; its site has a launch list for news.
+                        </p>
+                        <a href="https://www.oratioprayer.com/" target="_blank" rel="noopener noreferrer" class="inline-block mt-3 font-semibold text-brand-900 underline underline-offset-4 decoration-gold hover:text-brand-800 transition-colors">OratioPrayer.com</a>
+                    </div>
+
+                    <!-- On The Line + Lutheran Institute of Theology: one ministry,
+                         two sites, so they share an entry and both icons. -->
+                    <div>
+                        <div class="flex gap-2 mb-4">
+                            <img src="on-the-line-icon.svg" alt="" class="w-12 h-12 rounded-lg">
+                            <img src="LIT%20icon.png" alt="" class="w-12 h-12 rounded-lg bg-white p-1.5 border border-brand-100 object-contain">
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-brand-900">On The Line &amp; Lutheran Institute of Theology</h3>
+                        <p class="text-sm font-medium text-gold-deep mt-0.5 mb-3">We rebuilt both websites</p>
+                        <p class="text-brand-500 leading-relaxed text-[15px]">
+                            On The Line is a long-form podcast bringing confessional Lutheran theology to the world through in-depth conversations with theologians, scholars, and church leaders. Its Lutheran Institute of Theology offers seminary-calibre courses for households and whole congregations.
+                        </p>
+                        <p class="text-brand-500 leading-relaxed text-[15px] mt-3">
+                            We rebuilt both websites, giving the podcast and the school a cleaner, faster online home.
+                        </p>
+                        <div class="flex flex-wrap gap-x-5 gap-y-2 mt-3">
+                            <a href="https://ontheline.net/" target="_blank" rel="noopener noreferrer" class="font-semibold text-brand-900 underline underline-offset-4 decoration-gold hover:text-brand-800 transition-colors">OnTheLine.net</a>
+                            <a href="https://lutheraninstitute.org/" target="_blank" rel="noopener noreferrer" class="font-semibold text-brand-900 underline underline-offset-4 decoration-gold hover:text-brand-800 transition-colors">LutheranInstitute.org</a>
                         </div>
                     </div>
-                    <h3 class="font-serif text-2xl font-bold text-brand-50 mb-2">Support Our Work</h3>
-                    <p class="text-sm text-brand-50/70 mb-6 leading-relaxed">
+
+                    <!-- Memento 70 -->
+                    <div>
+                        <img src="memento70-logo.png" alt="" class="w-12 h-12 rounded-lg bg-white p-1.5 border border-brand-100 object-contain mb-4">
+                        <h3 class="font-serif text-xl font-bold text-brand-900">Memento 70</h3>
+                        <p class="text-sm font-medium text-gold-deep mt-0.5 mb-3">Now maintaining</p>
+                        <p class="text-brand-500 leading-relaxed text-[15px]">
+                            We now maintain Memento70.com, the online home of Memento: a year-round devotional movement calling men to spiritual discipline through prayer, Scripture, fasting, and fraternity.
+                        </p>
+                        <p class="text-brand-500 leading-relaxed text-[15px] mt-3">
+                            We didn't build the original site, but we're glad to steward it: cleaning it up and adding features for the men who use it.
+                        </p>
+                        <a href="https://memento70.com" target="_blank" rel="noopener noreferrer" class="inline-block mt-3 font-semibold text-brand-900 underline underline-offset-4 decoration-gold hover:text-brand-800 transition-colors">Memento70.com</a>
+                    </div>
+
+                    <!-- Exulta: Memento's sister movement for women. We're building
+                         its app and site (Hallowed-Gains-LLC/exulta70) on a base
+                         Memento's app will share. "In progress" until it launches. -->
+                    <div>
+                        <img src="exulta-icon.svg" alt="" class="w-12 h-12 rounded-lg bg-white p-1.5 border border-brand-100 object-contain mb-4">
+                        <h3 class="font-serif text-xl font-bold text-brand-900">Exulta</h3>
+                        <p class="text-sm font-medium text-gold-deep mt-0.5 mb-3">In progress</p>
+                        <p class="text-brand-500 leading-relaxed text-[15px]">
+                            Memento's sister movement, for women: a community and app for daily prayer, Scripture and the disciplines of the Christian life, helping women recover and cultivate the beauty, dignity and strength of Christian womanhood.
+                        </p>
+                        <p class="text-brand-500 leading-relaxed text-[15px] mt-3">
+                            We're building Exulta's app and website, on a shared foundation that Memento's app will use too.
+                        </p>
+                        <a href="https://exulta70.com" target="_blank" rel="noopener noreferrer" class="inline-block mt-3 font-semibold text-brand-900 underline underline-offset-4 decoration-gold hover:text-brand-800 transition-colors">Exulta70.com</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Support: a plain band, the button on the same line as the ask. -->
+        <section id="support" class="bg-brand-900 text-brand-50">
+            <div class="max-w-5xl mx-auto px-6 py-14 md:py-16 grid md:grid-cols-[1fr_auto] gap-8 md:gap-16 items-center">
+                <div>
+                    <h2 class="font-serif text-3xl font-bold mb-3">Support our work</h2>
+                    <p class="text-brand-50/80 leading-relaxed max-w-xl">
                         We're a small company just getting started. If something we've made has been a blessing to you, consider chipping in so we can keep building and maintaining these tools.
                     </p>
+                </div>
+                <div>
                     <a href="https://buy.stripe.com/7sY14pa5Kdsh3lLbQm87K00" target="_blank" rel="noopener noreferrer"
-                       class="inline-flex items-center justify-center gap-2 w-full bg-gold text-brand-900 font-semibold py-3 rounded-lg border border-gold hover:bg-gold-deep hover:text-brand-50 transition-colors">
-                        <i data-lucide="heart" class="w-4 h-4"></i>
+                       class="inline-flex items-center justify-center w-full md:w-auto bg-gold text-brand-900 font-semibold px-9 py-3.5 rounded-full hover:bg-brand-50 transition-colors">
                         Donate via Stripe
                     </a>
-                    <p class="text-xs text-brand-50/50 mt-3">Secure payments powered by Stripe</p>
+                    <p class="text-xs text-brand-50/70 mt-3 md:text-center">Secure payments powered by Stripe</p>
                 </div>
             </div>
         </section>
 
-        <!-- About Section -->
-        <section id="about" class="max-w-5xl mx-auto px-6 py-20">
-            <div class="max-w-3xl mx-auto">
-                <div class="text-center mb-12">
-                    <h2 class="font-serif text-3xl font-bold text-brand-900 mb-4">About Us</h2>
-                    <p class="text-brand-500 max-w-xl mx-auto leading-relaxed">
-                        Hallowed Gains is a small company with a simple conviction: prayer and study shouldn't require fighting through bad software.
-                    </p>
-                </div>
+        <!-- About: what we believe and how we work, as prose. -->
+        <section id="about" class="py-16 md:py-24 scroll-mt-20">
+            <div class="max-w-5xl mx-auto px-6">
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-brand-900 mb-4">About us</h2>
+                <p class="font-serif text-xl md:text-2xl text-brand-900 leading-snug max-w-3xl mb-12">
+                    Hallowed Gains is a small confessional Lutheran company with a simple conviction: prayer, study and the life of a congregation shouldn't require fighting through bad software.
+                </p>
 
-                <!-- About Grid -->
-                <div class="grid md:grid-cols-2 gap-6 mb-14">
-                    <div class="bg-white rounded-2xl p-7 border border-brand-100 shadow-sm">
-                        <div class="flex items-center gap-3 mb-4">
-                            <div class="bg-brand-50 p-2 rounded-lg border border-brand-100">
-                                <i data-lucide="target" class="w-5 h-5 text-brand-800"></i>
-                            </div>
-                            <h3 class="font-semibold text-brand-900">Our Mission</h3>
-                        </div>
-                        <p class="text-brand-500 leading-relaxed text-sm">
-                            Removing barriers to spiritual disciplines through digital simplicity. The best tools stay out of your way, so that's what we build.
+                <div class="grid md:grid-cols-2 gap-x-14 gap-y-9 max-w-4xl">
+                    <div>
+                        <h3 class="font-semibold text-brand-900 mb-2">Our mission</h3>
+                        <p class="text-brand-500 leading-relaxed">
+                            To make it simpler to pray, read Scripture, learn the faith and find a church: in our own apps and games, in websites for parishes, and in the apps and sites we build for other ministries.
                         </p>
                     </div>
-                    <div class="bg-white rounded-2xl p-7 border border-brand-100 shadow-sm">
-                        <div class="flex items-center gap-3 mb-4">
-                            <div class="bg-brand-50 p-2 rounded-lg border border-brand-100">
-                                <i data-lucide="anchor" class="w-5 h-5 text-brand-800"></i>
-                            </div>
-                            <h3 class="font-semibold text-brand-900">Our Identity</h3>
-                        </div>
-                        <p class="text-brand-500 leading-relaxed text-sm">
-                            We are confessional Lutherans, and we build on the historic creeds and catechisms. Our tools are made to serve the whole Church from that foundation.
+                    <div>
+                        <h3 class="font-semibold text-brand-900 mb-2">Our identity</h3>
+                        <p class="text-brand-500 leading-relaxed">
+                            We are confessional Lutherans. We build on Scripture, the historic creeds and the Lutheran Confessions, we take care that what our apps teach is faithful to them, and we make them to serve the whole Church from that foundation.
                         </p>
                     </div>
-                    <div class="bg-white rounded-2xl p-7 border border-brand-100 shadow-sm">
-                        <div class="flex items-center gap-3 mb-4">
-                            <div class="bg-brand-50 p-2 rounded-lg border border-brand-100">
-                                <i data-lucide="zap" class="w-5 h-5 text-brand-800"></i>
-                            </div>
-                            <h3 class="font-semibold text-brand-900">Our Philosophy</h3>
-                        </div>
-                        <p class="text-brand-500 leading-relaxed text-sm">
+                    <div>
+                        <h3 class="font-semibold text-brand-900 mb-2">How we work</h3>
+                        <p class="text-brand-500 leading-relaxed">
                             Technology should reduce friction, not add it. Before anything ships we ask one question: does this help you pray, study, and grow, or does it get in the way?
                         </p>
                     </div>
-                    <div class="bg-white rounded-2xl p-7 border border-brand-100 shadow-sm">
-                        <div class="flex items-center gap-3 mb-4">
-                            <div class="bg-brand-50 p-2 rounded-lg border border-brand-100">
-                                <i data-lucide="shield-check" class="w-5 h-5 text-brand-800"></i>
-                            </div>
-                            <h3 class="font-semibold text-brand-900">Accessible to All</h3>
-                        </div>
-                        <p class="text-brand-500 leading-relaxed text-sm">
-                            A Simple Way to Pray is completely free, with no subscriptions or paywalls, and it will stay that way. We want everything we build to be within reach of any congregation or individual who needs it.
+                    <div>
+                        <h3 class="font-semibold text-brand-900 mb-2">Accessible to all</h3>
+                        <p class="text-brand-500 leading-relaxed">
+                            A Simple Way to Pray is free, with no subscriptions or paywalls, and it will stay that way; so is Early Bloom. Our games are a single purchase, with no ads and no in-app purchases. We want everything we build to be within reach of any congregation or individual who needs it.
                         </p>
                     </div>
                 </div>
 
-                <!-- Contact Card -->
-                <div id="contact" class="bg-white p-8 rounded-2xl border border-brand-100 shadow-sm text-center max-w-md mx-auto">
-                    <h3 class="font-bold text-brand-900 mb-2">Get in Touch</h3>
-                    <p class="text-sm text-brand-500 mb-6">Questions, feedback, or a project in mind? Send us a note.</p>
-                    <a href="/contact.html" class="block w-full bg-brand-900 text-brand-50 font-medium py-3 rounded-lg hover:bg-brand-800 transition-colors text-center">
-                        Email Us
+                <!-- Contact -->
+                <div id="contact" class="mt-16 pt-10 border-t border-brand-100 flex flex-col md:flex-row md:items-center md:justify-between gap-5 scroll-mt-24">
+                    <div>
+                        <h3 class="font-serif text-2xl font-bold text-brand-900 mb-1">Get in touch</h3>
+                        <p class="text-brand-500">Questions, feedback, or a project in mind? Send us a note.</p>
+                    </div>
+                    <a href="/contact.html" class="inline-flex items-center justify-center bg-brand-900 text-brand-50 font-semibold px-8 py-3 rounded-full hover:bg-brand-800 transition-colors">
+                        Email us
                     </a>
                 </div>
             </div>
@@ -489,10 +444,8 @@
         </div>
     </footer>
 
-    <!-- Initialize Icons + Mobile Nav -->
+    <!-- Mobile Nav -->
     <script>
-        lucide.createIcons();
-
         const menuBtn = document.getElementById('menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
         const bar1 = document.getElementById('bar1');
@@ -521,6 +474,30 @@
                 closeMenu();
             }
         });
+    </script>
+
+    <!-- The one animation on the page: a pen nib draws the gold line under
+         the heading, once, on load. GSAP 3.13 (all plugins free), pinned.
+         People who ask their system for reduced motion, and anyone whose
+         browser doesn't run it, see the finished line and the nib at rest. -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js"></script>
+    <script>
+        if (window.gsap) {
+            gsap.registerPlugin(DrawSVGPlugin, MotionPathPlugin);
+            gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+                const ink = document.getElementById('ink');
+                const nib = document.getElementById('nib');
+                // The nib's tip (its bottom-left corner) rides the end of the
+                // stroke as the stroke is drawn, then the nib lifts away.
+                const draw = { duration: 1.3, ease: 'power2.inOut' };
+                gsap.timeline({ delay: 0.25 })
+                    .fromTo(ink, { drawSVG: '0%' }, { drawSVG: '100%', ...draw }, 0)
+                    .to(nib, { motionPath: { path: ink, align: ink, alignOrigin: [0, 1] }, ...draw, immediateRender: true }, 0)
+                    .to(nib, { y: '-=6', opacity: 0.9, duration: 0.35, ease: 'power1.out' });
+            });
+        }
     </script>
 </body>
 </html>

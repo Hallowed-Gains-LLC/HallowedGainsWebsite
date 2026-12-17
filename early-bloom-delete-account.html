@@ -27,7 +27,7 @@
                             50: '#F7F3E3',
                             100: '#EDE4CC',
                             200: '#DED2B2',
-                            500: '#8A7866',
+                            500: '#715F4E',
                             800: '#65342F',
                             900: '#322E2C',
                         },
@@ -92,11 +92,11 @@
                     <div class="bg-white p-2 rounded-xl shadow-sm border border-brand-100 flex-shrink-0">
                         <img src="early-bloom-icon.png" alt="Early Bloom App Icon" class="w-12 h-12 object-contain rounded-lg">
                     </div>
-                    <span class="inline-block text-xs font-semibold uppercase tracking-[0.25em] text-gold">Early Bloom &middot; by Hallowed Gains</span>
+                    <span class="inline-block text-base text-brand-500">Early Bloom, by Hallowed Gains</span>
                 </div>
                 <h1 class="font-serif text-4xl md:text-5xl font-bold text-brand-900 mb-4 leading-tight">Delete Your Early Bloom Account and Data</h1>
                 <p class="text-brand-500 text-base leading-relaxed">
-                    This page explains how to delete your account and data in <strong class="text-brand-900">Early Bloom</strong>, the Android app made by
+                    This page explains how to delete your account and data in <strong class="text-brand-900">Early Bloom</strong>, the Android and iPhone app made by
                     <strong class="text-brand-900">Hallowed Gains</strong> (Hallowed Gains LLC), what is deleted, and what is kept.
                 </p>
             </div>
@@ -104,9 +104,6 @@
             <!-- How to request deletion -->
             <div class="bg-white border border-brand-100 rounded-2xl p-6 md:p-8 mb-6 shadow-sm">
                 <div class="flex items-center gap-3 mb-4">
-                    <div class="bg-brand-50 p-2 rounded-lg border border-brand-100">
-                        <i data-lucide="smartphone" class="w-5 h-5 text-brand-800"></i>
-                    </div>
                     <h2 class="font-serif text-xl md:text-2xl font-bold text-brand-900">Delete in the app</h2>
                 </div>
                 <ol class="list-decimal pl-6 space-y-2 text-brand-900 leading-relaxed">
@@ -115,15 +112,12 @@
                     <li>Tap <strong>Delete my account and cloud data</strong> and confirm.</li>
                 </ol>
                 <p class="text-sm text-brand-500 leading-relaxed mt-4">
-                    This deletes your account, the encrypted cloud copy of your data and the key copy in your Google Drive (see below).
+                    This deletes your account, the encrypted cloud copy of your data and, if you signed in with Google, the key copy in your Google Drive (see below).
                 </p>
             </div>
 
             <div class="bg-white border border-brand-100 rounded-2xl p-6 md:p-8 mb-10 shadow-sm">
                 <div class="flex items-center gap-3 mb-4">
-                    <div class="bg-brand-50 p-2 rounded-lg border border-brand-100">
-                        <i data-lucide="mail" class="w-5 h-5 text-brand-800"></i>
-                    </div>
                     <h2 class="font-serif text-xl md:text-2xl font-bold text-brand-900">Delete without the app</h2>
                 </div>
                 <ol class="list-decimal pl-6 space-y-2 text-brand-900 leading-relaxed">
@@ -148,7 +142,7 @@
                 <section id="who-has-an-account">
                     <h2>Who has an account</h2>
                     <p>
-                        Early Bloom only creates an account if you turn on optional cloud sync by signing in with Google. If you never sign in, you have no
+                        Early Bloom only creates an account if you turn on optional cloud sync by signing in with Google (or, on an iPhone, with Apple). If you never sign in, you have no
                         account: everything stays on your phone, and
                         <strong>Settings &rarr; Backup &amp; data &rarr; Delete all data</strong> (or uninstalling the app) removes it.
                     </p>
@@ -159,7 +153,7 @@
                     <ul>
                         <li><strong>Your Early Bloom account:</strong> your sign-in record in Firebase Authentication.</li>
                         <li><strong>Your cloud data:</strong> the end-to-end encrypted copy of your pregnancy and baby data stored in Cloud Firestore.</li>
-                        <li><strong>Your encryption key copy:</strong> the copy of your key kept in the hidden Early Bloom folder of your own Google Drive.</li>
+                        <li><strong>Your encryption key copy:</strong> the copy of your key kept in the hidden Early Bloom folder of your own Google Drive, if you signed in with Google. An account that signs in with Apple has no Drive copy; the <a href="/privacy#early-bloom" class="text-brand-800 underline underline-offset-2">privacy policy</a> explains the copy an iPhone keeps in iCloud Keychain.</li>
                     </ul>
                     <p>
                         If you share with a partner, your partner keeps their own copy on their own phone and in their own account unless they delete it too.
