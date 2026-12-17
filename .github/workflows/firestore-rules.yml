@@ -1,0 +1,38 @@
+name: Deploy Firestore rules
+
+# Publishes firestore.rules (who may read the /admin dashboard's metrics)
+# when it changes on main. Hosting deploys don't include the rules
+# (deploy.yml deploys Hosting only), so they have their own workflow.
+#
+# Uses the Hosting deploy's service account, which needs two extra roles in
+# Google Cloud IAM for this project: "Firebase Rules Admin" and "Service
+# Usage Consumer". README.md → "Metrics dashboard".
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - firestore.rules
+      - .github/workflows/firestore-rules.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Deploy
+        env:
+          SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_HALLOWED_GAINS_WEBSITE }}
+        run: |
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/firebase-sa.json"
+          printf '%s' "$SERVICE_ACCOUNT" > "$GOOGLE_APPLICATION_CREDENTIALS"
+          npx --yes firebase-tools@15.34.0 deploy --only firestore:rules \
+            --project hallowed-gains-website --non-interactive

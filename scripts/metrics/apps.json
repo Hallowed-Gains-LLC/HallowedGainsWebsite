@@ -1,0 +1,18 @@
+{
+  "aswtp": {
+    "name": "A Simple Way to Pray",
+    "android": "com.hallowedgains.aswtp",
+    "ios": "com.hallowedgains.aswtp",
+    "ga4Property": null
+  },
+  "earlyBloom": {
+    "name": "Early Bloom",
+    "android": "com.hallowedgains.early_bloom",
+    "ios": "com.hallowedgains.earlyBloom"
+  },
+  "idleBible": {
+    "name": "Idle Bible",
+    "android": "com.idlebible.idle_bible",
+    "ios": "com.idlebible.idleBible"
+  }
+}

@@ -1,0 +1,55 @@
+name: Metrics
+
+# Collects the apps' store and analytics numbers into Firestore for the
+# private /admin dashboard (scripts/metrics/collect.py). README.md →
+# "Metrics dashboard" has the one-time setup: until the secrets exist, a run
+# writes nothing and fails at the write step, saying what is missing.
+
+on:
+  # Daily. The stores publish yesterday's numbers during the morning US time
+  # (Apple's sales by about 8 AM Pacific), so this runs after that.
+  schedule:
+    - cron: "17 16 * * *"
+  workflow_dispatch:
+  # Check the collector on every change to it, without writing anything.
+  pull_request:
+    paths:
+      - "scripts/metrics/**"
+      - ".github/workflows/metrics.yml"
+
+concurrency:
+  group: metrics
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r scripts/metrics/requirements.txt
+      - name: Unit tests
+        run: python3 -m unittest discover -s scripts/metrics/tests -t scripts/metrics
+
+      - name: Collect and write
+        if: github.event_name != 'pull_request'
+        env:
+          SERVICE_ACCOUNT: ${{ secrets.METRICS_SERVICE_ACCOUNT_JSON }}
+          PLAY_REPORTS_BUCKET: ${{ vars.PLAY_REPORTS_BUCKET }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          ASC_VENDOR_NUMBER: ${{ secrets.ASC_VENDOR_NUMBER }}
+        run: |
+          # The key goes to the runner's temp folder, never the checkout.
+          if [ -n "$SERVICE_ACCOUNT" ]; then
+            export METRICS_SERVICE_ACCOUNT_FILE="$RUNNER_TEMP/metrics-sa.json"
+            printf '%s' "$SERVICE_ACCOUNT" > "$METRICS_SERVICE_ACCOUNT_FILE"
+          fi
+          python3 scripts/metrics/collect.py
