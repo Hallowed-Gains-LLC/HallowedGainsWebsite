@@ -49,10 +49,65 @@
         }
     </script>
     <style>
-        /* An app's row in the lists below: its name darkens on hover, the
-           row itself doesn't move (no lift, no shadow). */
-        .entry:hover .entry-name { color: #65342F; }
-        .entry:focus-visible { outline: 2px solid #65342F; outline-offset: 6px; border-radius: 4px; }
+        /* Store badges, as on the app pages: the Play badge has transparent
+           padding, so its image is drawn larger and pulled in to match. */
+        .store-badge { display: inline-block; line-height: 0; transition: opacity .15s; }
+        .store-badge:hover { opacity: .85; }
+        .store-badge img { width: auto; max-width: none; }
+        .store-badge-apple img { height: var(--badge-h); }
+        .store-badge-play img { height: calc(var(--badge-h) * 250 / 168); margin: calc(var(--badge-h) * -41 / 168); }
+
+        /* An app's tile in the storefront. Colors come from the app itself. */
+        .tile { background: var(--tile-bg); color: var(--tile-ink); border-radius: 1.75rem; overflow: hidden;
+                display: grid; gap: 2rem; padding: 1.75rem; align-items: center; }
+        @media (min-width: 768px) { .tile { grid-template-columns: 1fr 1.1fr; padding: 3rem; gap: 3rem; } }
+        .tile-soft { color: var(--tile-soft); }
+        .tile-status { color: var(--tile-accent); }
+        .tile-more { color: var(--tile-ink); text-decoration-color: var(--tile-accent); }
+        .tile-more:hover { color: var(--tile-accent); }
+        .tile-web { display: inline-flex; align-items: center; height: 44px; padding: 0 1.25rem; border-radius: 9px;
+                    background: var(--tile-accent); color: var(--tile-bg); font-weight: 600; }
+        .tile-web:hover { opacity: .9; }
+        /* Three phone screenshots, the middle one raised: the eye lands on the app. */
+        .tile-shots { display: flex; gap: .75rem; justify-content: center; align-items: center; }
+        .shot { width: 31%; aspect-ratio: 9 / 19; object-fit: cover; object-position: top; border-radius: .9rem;
+                box-shadow: 0 10px 24px rgba(0,0,0,.22); outline: 1px solid rgba(0,0,0,.08); background: #fff; }
+        .shot-mid { transform: translateY(-1.1rem); }
+        @media (prefers-reduced-motion: no-preference) {
+            .tile-shots .shot { transition: transform .35s ease; }
+            .tile-shots:hover .shot { transform: translateY(-.35rem); }
+            .tile-shots:hover .shot-mid { transform: translateY(-1.5rem); }
+        }
+
+        /* Store badges, as on the app pages: the Play badge has transparent
+           padding, so its image is drawn larger and pulled in to match. */
+        .store-badge { display: inline-block; line-height: 0; transition: opacity .15s; }
+        .store-badge:hover { opacity: .85; }
+        .store-badge img { width: auto; max-width: none; }
+        .store-badge-apple img { height: var(--badge-h); }
+        .store-badge-play img { height: calc(var(--badge-h) * 250 / 168); margin: calc(var(--badge-h) * -41 / 168); }
+
+        /* An app's tile in the storefront. Colors come from the app itself. */
+        .tile { background: var(--tile-bg); color: var(--tile-ink); border-radius: 1.75rem; overflow: hidden;
+                display: grid; gap: 2rem; padding: 1.75rem; align-items: center; }
+        @media (min-width: 768px) { .tile { grid-template-columns: 1fr 1.1fr; padding: 3rem; gap: 3rem; } }
+        .tile-soft { color: var(--tile-soft); }
+        .tile-status { color: var(--tile-accent); }
+        .tile-more { color: var(--tile-ink); text-decoration-color: var(--tile-accent); }
+        .tile-more:hover { color: var(--tile-accent); }
+        .tile-web { display: inline-flex; align-items: center; height: 44px; padding: 0 1.25rem; border-radius: 9px;
+                    background: var(--tile-accent); color: var(--tile-bg); font-weight: 600; }
+        .tile-web:hover { opacity: .9; }
+        /* Three phone screenshots, the middle one raised: the eye lands on the app. */
+        .tile-shots { display: flex; gap: .75rem; justify-content: center; align-items: center; }
+        .shot { width: 31%; aspect-ratio: 9 / 19; object-fit: cover; object-position: top; border-radius: .9rem;
+                box-shadow: 0 10px 24px rgba(0,0,0,.22); outline: 1px solid rgba(0,0,0,.08); background: #fff; }
+        .shot-mid { transform: translateY(-1.1rem); }
+        @media (prefers-reduced-motion: no-preference) {
+            .tile-shots .shot { transition: transform .35s ease; }
+            .tile-shots:hover .shot { transform: translateY(-.35rem); }
+            .tile-shots:hover .shot-mid { transform: translateY(-1.5rem); }
+        }
     </style>
     <!-- Google Analytics (see /analytics.js) -->
     <script src="/analytics.js" async></script>
@@ -131,144 +186,165 @@
             </div>
         </section>
 
-        <!-- Apps, grouped by who they're for. Each app is a row, not a card:
-             the icon, the name, what it is, where to get it. -->
+        <!-- Apps: a storefront. Each category leads with a big heading, and each
+             app gets a tile in its own colors (taken from its icon and store
+             art) with the pitch, where to get it, and three screenshots that
+             link to its own page, where the full description lives. -->
         <section id="apps" class="bg-white py-16 md:py-24 border-b border-brand-100 scroll-mt-20">
-            <div class="max-w-5xl mx-auto px-6">
-                <h2 class="font-serif text-3xl md:text-4xl font-bold text-brand-900 mb-3">Our apps</h2>
-                <p class="text-brand-500 max-w-xl mb-12 md:mb-16">What we've built so far, and what we're building next.</p>
+            <div class="max-w-6xl mx-auto px-6">
+                <h2 class="font-serif text-5xl md:text-6xl font-bold text-brand-900">Apps and games</h2>
+                <p class="text-brand-500 text-lg mt-3 max-w-xl">What we've built so far, and what we're building next.</p>
 
-                <div class="grid md:grid-cols-[11rem_1fr] gap-x-12">
-
-                    <!-- For prayer -->
-                    <h3 class="font-serif text-lg font-semibold text-gold-deep pt-6 border-t border-brand-100">For prayer</h3>
-                    <div class="md:border-t border-brand-100 pb-4">
-                        <!-- ASWTP -->
-                        <a href="/a-simple-way-to-pray" class="entry block py-6">
-                            <div class="flex items-center gap-4 mb-3">
-                                <img src="aswtp-favicon.ico" alt="" class="w-14 h-14 flex-shrink-0 rounded-xl border border-brand-100 bg-white p-1.5 object-contain">
+                <!-- Prayer -->
+                <div class="mt-16 md:mt-24 scroll-mt-24">
+                    <h3 class="font-serif text-4xl md:text-5xl font-bold text-brand-900">Prayer</h3>
+                    <p class="text-brand-500 text-lg mt-2 mb-8">Daily prayer in the Lutheran tradition.</p>
+                    <div class="grid gap-8">
+                    <article class="tile" style="--tile-bg: #2B2321; --tile-ink: #F7F3E3; --tile-soft: rgba(247,243,227,.82); --tile-accent: #D4B483;">
+                        <div class="tile-text">
+                            <div class="flex items-center gap-4">
+                                <img src="aswtp-favicon.ico" alt="" class="w-16 h-16 rounded-2xl flex-shrink-0 object-contain bg-white p-1.5">
                                 <div>
-                                    <p class="entry-name font-serif text-2xl font-bold text-brand-900 transition-colors">A Simple Way to Pray</p>
-                                    <p class="text-sm font-medium text-gold-deep mt-0.5">Free on the web, Google Play and the App Store</p>
+                                    <h4 class="font-serif text-3xl md:text-4xl font-bold leading-tight">A Simple Way to Pray</h4>
+                                    <p class="tile-status text-sm font-semibold mt-1">Free on the web, Android and iPhone</p>
                                 </div>
                             </div>
-                            <div class="md:pl-[4.5rem]">
-                                <p class="text-brand-500 leading-relaxed max-w-2xl">
-                                A guided prayer app built on Martin Luther's letter of the same name. It includes daily prayer offices, a catechism memorization tool, and a prayer wall where users submit and pray over real requests from the community. Free, with no subscriptions or paywalls.
-                                </p>
-                                <p class="mt-3 font-semibold text-brand-900 underline underline-offset-4 decoration-brand-100">Learn more and get the app</p>
+                            <p class="tile-soft text-lg leading-relaxed mt-5 max-w-md">Daily prayer, rooted in Martin Luther's letter of the same name: the daily offices, the Small Catechism, and a prayer wall.</p>
+                            <div class="flex flex-wrap items-center gap-3 mt-6">
+                            <a href="https://asimplewaytopray.com" target="_blank" rel="noopener noreferrer" class="tile-web">Use it on the web</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.hallowedgains.aswtp" target="_blank" rel="noopener noreferrer" class="store-badge store-badge-play" style="--badge-h: 44px;"><img src="badges/google-play-badge.png" alt="Get it on Google Play"></a>
+                            <a href="https://apps.apple.com/us/app/a-simple-way-to-pray/id6804485777" target="_blank" rel="noopener noreferrer" class="store-badge store-badge-apple" style="--badge-h: 44px;"><img src="badges/app-store-badge.svg" alt="Download on the App Store"></a>
                             </div>
-                        </a>
-                    </div>
-
-                    <!-- For expecting families -->
-                    <h3 class="font-serif text-lg font-semibold text-gold-deep pt-6 border-t border-brand-100">For expecting families</h3>
-                    <div class="md:border-t border-brand-100 pb-4">
-                        <!-- Early Bloom -->
-                        <a href="/early-bloom" class="entry block py-6">
-                            <div class="flex items-center gap-4 mb-3">
-                                <img src="early-bloom-icon.png" alt="" class="w-14 h-14 flex-shrink-0 rounded-xl object-cover">
-                                <div>
-                                    <p class="entry-name font-serif text-2xl font-bold text-brand-900 transition-colors">Early Bloom</p>
-                                    <p class="text-sm font-medium text-gold-deep mt-0.5">Free on Google Play and the App Store</p>
-                                </div>
-                            </div>
-                            <div class="md:pl-[4.5rem]">
-                                <p class="text-brand-500 leading-relaxed max-w-2xl">
-                                An Android and iPhone app for families whose baby may arrive early. It follows the pregnancy week by week, tracks baby's growth, scans and medicines, and switches to NICU and corrected-age guidance once the baby is born.
-                                </p>
-                                <p class="text-brand-500 leading-relaxed max-w-2xl mt-3">
-                                It includes a journal with a report to email to your care team, baby care tools for after the birth, home screen widgets, and a private family feed with photos.
-                                </p>
-                                <p class="mt-3 font-semibold text-brand-900 underline underline-offset-4 decoration-brand-100">Learn more and get the app</p>
-                            </div>
-                        </a>
-                    </div>
-
-                    <!-- Games -->
-                    <h3 class="font-serif text-lg font-semibold text-gold-deep pt-6 border-t border-brand-100">Games</h3>
-                    <div class="md:border-t border-brand-100 pb-4">
-                        <!-- Idle Bible -->
-                        <a href="/idle-bible" class="entry block py-6">
-                            <div class="flex items-center gap-4 mb-3">
-                                <img src="idle-bible-icon.png" alt="" class="w-14 h-14 flex-shrink-0 rounded-xl object-cover">
-                                <div>
-                                    <p class="entry-name font-serif text-2xl font-bold text-brand-900 transition-colors">Idle Bible</p>
-                                    <p class="text-sm font-medium text-gold-deep mt-0.5">On Google Play and the App Store</p>
-                                </div>
-                            </div>
-                            <div class="md:pl-[4.5rem]">
-                                <p class="text-brand-500 leading-relaxed max-w-2xl">
-                                Journey through the whole Bible, from <em>"In the beginning"</em> to <em>"Amen,"</em> in a handcrafted pixel-art idle game. Raise the great landmarks of Scripture across three chapters: the Old Covenant, the Life of Christ, and Spreading the Word from Jerusalem to Rome.
-                                </p>
-                                <p class="text-brand-500 leading-relaxed max-w-2xl mt-3">
-                                A premium game with a true ending: no ads and no in-app purchases, ever. It includes 45 narrated KJV Scripture readings and a 365-day reading plan.
-                                </p>
-                                <p class="mt-3 font-semibold text-brand-900 underline underline-offset-4 decoration-brand-100">Learn more and get the game</p>
-                            </div>
-                        </a>
-                        <!-- Hearthstead: "Coming soon" until the game is in the
-                             stores; the game itself, at /games/hearthstead, is
-                             behind a password until then. -->
-                        <a href="/hearthstead" class="entry block py-6 border-t border-brand-100">
-                            <div class="flex items-center gap-4 mb-3">
-                                <img src="hearthstead-icon.png" alt="" class="w-14 h-14 flex-shrink-0 rounded-xl object-cover">
-                                <div>
-                                    <p class="entry-name font-serif text-2xl font-bold text-brand-900 transition-colors">Hearthstead: Before Winter</p>
-                                    <p class="text-sm font-medium text-gold-deep mt-0.5">Coming soon to iPhone and Android</p>
-                                </div>
-                            </div>
-                            <div class="md:pl-[4.5rem]">
-                                <p class="text-brand-500 leading-relaxed max-w-2xl">
-                                Cast out of their homeland, five families reach an empty valley with one cart of supplies. Fell timber, raise houses, find food and lay in firewood before winter, in a 3D survival town-builder made for a phone.
-                                </p>
-                                <p class="text-brand-500 leading-relaxed max-w-2xl mt-3">
-                                Two stories to play through: <em>The Exiles of Carrow</em>, and <em>The Saxon Settlement, 1839</em>, which follows the Saxon Lutheran emigration to Missouri. A premium game with no ads and no in-app purchases.
-                                </p>
-                                <p class="mt-3 font-semibold text-brand-900 underline underline-offset-4 decoration-brand-100">Learn more</p>
-                            </div>
-                        </a>
-                    </div>
-
-                    <!-- For churches -->
-                    <h3 id="churches" class="font-serif text-lg font-semibold text-gold-deep pt-6 border-t border-brand-100 scroll-mt-24">For churches</h3>
-                    <div class="md:border-t border-brand-100">
-                        <!-- Introit: websites for Lutheran parishes; its own site is
-                             introit.church, and /introit here is the short account
-                             of it. "Coming soon" until it takes parishes; see
-                             "Introit" in the README. -->
-                        <a href="/introit" class="entry block py-6">
-                            <div class="flex items-center gap-4 mb-3">
-                                <img src="introit-icon.svg" alt="" class="w-14 h-14 flex-shrink-0 rounded-xl object-contain">
-                                <div>
-                                    <p class="entry-name font-serif text-2xl font-bold text-brand-900 transition-colors">Introit</p>
-                                    <p class="text-sm font-medium text-gold-deep mt-0.5">Coming soon</p>
-                                </div>
-                            </div>
-                            <div class="md:pl-[4.5rem]">
-                                <p class="text-brand-500 leading-relaxed max-w-2xl">
-                                Websites for Lutheran parishes. A site that keeps the Church Year, tells a visitor the service times, which door, and whether they may commune, and can be kept up by the parish office with no code.
-                                </p>
-                                <p class="text-brand-500 leading-relaxed max-w-2xl mt-3">
-                                No tracking, no advertising, and no script on the page. Introit is not taking parishes yet; its own site is at introit.church.
-                                </p>
-                                <p class="mt-3 font-semibold text-brand-900 underline underline-offset-4 decoration-brand-100">Learn more</p>
-                            </div>
-                        </a>
-                        <!-- Church web and app development (a service) -->
-                        <div class="py-6 border-t border-brand-100">
-                            <div class="md:pl-[4.5rem]">
-                                <p class="font-serif text-2xl font-bold text-brand-900">Church Web &amp; App Development</p>
-                                <p class="text-sm font-medium text-gold-deep mt-0.5 mb-3">A service we offer</p>
-                                <p class="text-brand-500 leading-relaxed max-w-2xl">
-                                    We build custom websites and apps for LCMS congregations and church-affiliated programs: resource hubs, ministry tools, and whatever a parish website does not cover.
-                                </p>
-                                <p class="text-brand-500 leading-relaxed max-w-2xl mt-3">
-                                    For a parish's own website, see <a href="/introit" class="text-brand-800 font-semibold underline underline-offset-2 hover:text-brand-900 transition-colors">Introit</a>. For something custom, get in touch and we'll talk through what would fit.
-                                </p>
-                                <a href="/contact.html" class="inline-block mt-3 font-semibold text-brand-900 underline underline-offset-4 decoration-gold hover:text-brand-800 transition-colors">Inquire about your project</a>
-                            </div>
+                            <a href="/a-simple-way-to-pray" class="tile-more inline-block mt-5 font-semibold underline underline-offset-4">More about A Simple Way to Pray</a>
                         </div>
+                        <a href="/a-simple-way-to-pray" class="tile-shots" aria-label="Screenshots of A Simple Way to Pray, and more about it">
+                                <img src="aswtp-shots/home.webp" alt="The home screen: today&#x27;s devotion and a word from Luther" loading="lazy" class="shot">
+                                <img src="aswtp-shots/morning-prayer.webp" alt="Morning Devotion, with the day&#x27;s psalms and prayers" loading="lazy" class="shot shot-mid">
+                                <img src="aswtp-shots/small-catechism.webp" alt="Luther&#x27;s Small Catechism, part by part" loading="lazy" class="shot">
+                        </a>
+                    </article>
+                    </div>
+                </div>
+
+                <!-- Family -->
+                <div class="mt-16 md:mt-24 scroll-mt-24">
+                    <h3 class="font-serif text-4xl md:text-5xl font-bold text-brand-900">Family</h3>
+                    <p class="text-brand-500 text-lg mt-2 mb-8">For the months before a baby arrives, and the ones after.</p>
+                    <div class="grid gap-8">
+                    <article class="tile" style="--tile-bg: #FBE7DF; --tile-ink: #4A2421; --tile-soft: #5E3A33; --tile-accent: #9B3D2E;">
+                        <div class="tile-text">
+                            <div class="flex items-center gap-4">
+                                <img src="early-bloom-icon.png" alt="" class="w-16 h-16 rounded-2xl flex-shrink-0 object-cover">
+                                <div>
+                                    <h4 class="font-serif text-3xl md:text-4xl font-bold leading-tight">Early Bloom</h4>
+                                    <p class="tile-status text-sm font-semibold mt-1">Free on Android and iPhone</p>
+                                </div>
+                            </div>
+                            <p class="tile-soft text-lg leading-relaxed mt-5 max-w-md">A gentle companion for a pregnancy where the baby may arrive early, and for the baby, whenever they get here.</p>
+                            <div class="flex flex-wrap items-center gap-3 mt-6">
+                            <a href="https://play.google.com/store/apps/details?id=com.hallowedgains.early_bloom" target="_blank" rel="noopener noreferrer" class="store-badge store-badge-play" style="--badge-h: 44px;"><img src="badges/google-play-badge.png" alt="Get it on Google Play"></a>
+                            <a href="https://apps.apple.com/us/app/early-bloom-pregnancy-nicu/id6821502053" target="_blank" rel="noopener noreferrer" class="store-badge store-badge-apple" style="--badge-h: 44px;"><img src="badges/app-store-badge.svg" alt="Download on the App Store"></a>
+                            </div>
+                            <a href="/early-bloom" class="tile-more inline-block mt-5 font-semibold underline underline-offset-4">More about Early Bloom</a>
+                        </div>
+                        <a href="/early-bloom" class="tile-shots" aria-label="Screenshots of Early Bloom, and more about it">
+                                <img src="early-bloom-shots/today.png" alt="Today: the week, and baby&#x27;s estimated size from your scans" loading="lazy" class="shot">
+                                <img src="early-bloom-shots/growth.png" alt="Baby&#x27;s growth from your scans, with today&#x27;s estimate" loading="lazy" class="shot shot-mid">
+                                <img src="early-bloom-shots/journal.png" alt="The journal: logs, appointments, questions, scans, medicines and hospital stays" loading="lazy" class="shot">
+                        </a>
+                    </article>
+                    </div>
+                </div>
+
+                <!-- Games -->
+                <div class="mt-16 md:mt-24 scroll-mt-24">
+                    <h3 class="font-serif text-4xl md:text-5xl font-bold text-brand-900">Games</h3>
+                    <p class="text-brand-500 text-lg mt-2 mb-8">Scripture and history you can play.</p>
+                    <div class="grid gap-8">
+                    <article class="tile" style="--tile-bg: #17130F; --tile-ink: #F3E7C9; --tile-soft: rgba(243,231,201,.8); --tile-accent: #D9B45A;">
+                        <div class="tile-text">
+                            <div class="flex items-center gap-4">
+                                <img src="idle-bible-icon.png" alt="" class="w-16 h-16 rounded-2xl flex-shrink-0 object-cover">
+                                <div>
+                                    <h4 class="font-serif text-3xl md:text-4xl font-bold leading-tight">Idle Bible</h4>
+                                    <p class="tile-status text-sm font-semibold mt-1">Android and iPhone · no ads, no in-app purchases</p>
+                                </div>
+                            </div>
+                            <p class="tile-soft text-lg leading-relaxed mt-5 max-w-md">Walk the whole Bible, from “In the beginning” to “Amen,” in a handcrafted pixel-art idle game.</p>
+                            <div class="flex flex-wrap items-center gap-3 mt-6">
+                            <a href="https://play.google.com/store/apps/details?id=com.idlebible.idle_bible" target="_blank" rel="noopener noreferrer" class="store-badge store-badge-play" style="--badge-h: 44px;"><img src="badges/google-play-badge.png" alt="Get it on Google Play"></a>
+                            <a href="https://apps.apple.com/us/app/idle-bible/id6806771783" target="_blank" rel="noopener noreferrer" class="store-badge store-badge-apple" style="--badge-h: 44px;"><img src="badges/app-store-badge.svg" alt="Download on the App Store"></a>
+                            </div>
+                            <a href="/idle-bible" class="tile-more inline-block mt-5 font-semibold underline underline-offset-4">More about Idle Bible</a>
+                        </div>
+                        <a href="/idle-bible" class="tile-shots" aria-label="Screenshots of Idle Bible, and more about it">
+                                <img src="idle-bible-shots/genesis.webp" alt="Building Noah&#x27;s Ark in Genesis, with workers, upgrades and the Wood counter" loading="lazy" class="shot">
+                                <img src="idle-bible-shots/kingdom.webp" alt="Raising David&#x27;s Citadel in the era of the Kingdom" loading="lazy" class="shot shot-mid">
+                                <img src="idle-bible-shots/life-of-christ.webp" alt="The Boat of Peter in the Life of Christ, with disciples to call and the Holy Spirit" loading="lazy" class="shot">
+                        </a>
+                    </article>
+                    <!-- Hearthstead: "Coming soon" until the game is in the stores; the game itself, at /games/hearthstead, is behind a password until then. -->
+                    <article class="tile" style="--tile-bg: #1F2B2E; --tile-ink: #F1EADB; --tile-soft: rgba(241,234,219,.82); --tile-accent: #E2B45C;">
+                        <div class="tile-text">
+                            <div class="flex items-center gap-4">
+                                <img src="hearthstead-icon.png" alt="" class="w-16 h-16 rounded-2xl flex-shrink-0 object-cover">
+                                <div>
+                                    <h4 class="font-serif text-3xl md:text-4xl font-bold leading-tight">Hearthstead: Before Winter</h4>
+                                    <p class="tile-status text-sm font-semibold mt-1">Coming soon to iPhone and Android</p>
+                                </div>
+                            </div>
+                            <p class="tile-soft text-lg leading-relaxed mt-5 max-w-md">Cast out of their homeland, five families reach an empty valley with one cart of supplies. Winter does not wait.</p>
+                            <div class="flex flex-wrap items-center gap-3 mt-6">
+
+                            </div>
+                            <a href="/hearthstead" class="tile-more inline-block mt-5 font-semibold underline underline-offset-4">More about Hearthstead</a>
+                        </div>
+                        <a href="/hearthstead" class="tile-shots" aria-label="Screenshots of Hearthstead, and more about it">
+                                <img src="hearthstead-shots/build.webp" alt="The build bar with the Homes tray open, showing House and Boarding House" loading="lazy" class="shot">
+                                <img src="hearthstead-shots/winter.webp" alt="The same village under snow at seven below, with the midwinter service at the chapel" loading="lazy" class="shot shot-mid">
+                                <img src="hearthstead-shots/chronicle.webp" alt="The Chronicle: an entry called The first grave, with a verse from John 11" loading="lazy" class="shot">
+                        </a>
+                    </article>
+                    </div>
+                </div>
+
+                <!-- Church websites -->
+                <div id="churches" class="mt-16 md:mt-24 scroll-mt-24">
+                    <h3 class="font-serif text-4xl md:text-5xl font-bold text-brand-900">Church websites</h3>
+                    <p class="text-brand-500 text-lg mt-2 mb-8">Sites for parishes, and custom work for ministries.</p>
+                    <div class="grid gap-8">
+                    <!-- Introit: websites for Lutheran parishes; its own site is introit.church, and /introit here is the short account of it. "Coming soon" until it takes parishes; see "Introit" in the README. -->
+                    <article class="tile" style="--tile-bg: #1E2A47; --tile-ink: #F6F1E6; --tile-soft: rgba(246,241,230,.82); --tile-accent: #E9D9A8;">
+                        <div class="tile-text">
+                            <div class="flex items-center gap-4">
+                                <img src="introit-icon.svg" alt="" class="w-16 h-16 rounded-2xl flex-shrink-0 object-contain bg-white p-1">
+                                <div>
+                                    <h4 class="font-serif text-3xl md:text-4xl font-bold leading-tight">Introit</h4>
+                                    <p class="tile-status text-sm font-semibold mt-1">Coming soon</p>
+                                </div>
+                            </div>
+                            <p class="tile-soft text-lg leading-relaxed mt-5 max-w-md">Websites for Lutheran parishes that keep the Church Year and tell a visitor the service times, which door, and whether they may commune.</p>
+                            <div class="flex flex-wrap items-center gap-3 mt-6">
+                            <a href="https://introit.church/" target="_blank" rel="noopener noreferrer" class="tile-web">Visit introit.church</a>
+                            </div>
+                            <a href="/introit" class="tile-more inline-block mt-5 font-semibold underline underline-offset-4">More about Introit</a>
+                        </div>
+                        <a href="/introit" class="tile-shots" aria-label="Screenshots of Introit, and more about it">
+                                <img src="introit-shots/home.webp" alt="Introit&#x27;s own site: the Introit is where the Divine Service begins" loading="lazy" class="shot">
+                                <img src="introit-shots/styles.webp" alt="Four of the five styles a parish chooses from: Bulletin, Letterhead, Missal and Chapel" loading="lazy" class="shot shot-mid">
+                                <img src="introit-shots/styles-2.webp" alt="The Parish Register style, and what a parish gets" loading="lazy" class="shot">
+                        </a>
+                    </article>
+                    </div>
+                    <!-- Church web and app development: a service, beside Introit -->
+                    <div class="mt-8 md:flex md:items-center md:justify-between gap-8 border-t border-brand-100 pt-8">
+                        <div class="max-w-2xl">
+                            <h4 class="font-serif text-2xl font-bold text-brand-900">Church Web &amp; App Development</h4>
+                            <p class="text-brand-500 leading-relaxed mt-2">
+                                We build custom websites and apps for LCMS congregations and church-affiliated programs: resource hubs, ministry tools, and whatever a parish website does not cover. For a parish's own website, see <a href="/introit" class="text-brand-800 font-semibold underline underline-offset-2">Introit</a>.
+                            </p>
+                        </div>
+                        <a href="/contact.html" class="inline-flex mt-5 md:mt-0 flex-shrink-0 bg-brand-900 text-brand-50 font-semibold px-7 py-3 rounded-full hover:bg-brand-800 transition-colors">Inquire about your project</a>
                     </div>
                 </div>
             </div>

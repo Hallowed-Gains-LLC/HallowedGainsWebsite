@@ -213,10 +213,26 @@ build step, so every page carries its own copy: change all of them together).
 
   Status ("Coming soon", "Free on the web, Google Play and the App Store")
   is a plain line under an app's name.
-- **The home page** lists the apps as rows grouped by who they're for (For
-  prayer, For expecting families, Games, For churches), then "Work for
-  others" for client projects. To add an app, copy a row in its group: icon,
-  name, status line, one or two short paragraphs, and the link text.
+- **The home page is a storefront.** "Apps and games" has one category per
+  audience (Prayer, Family, Games, Church websites). Each app gets a tile in
+  its own colors, taken from its icon and store art and set as CSS variables
+  on the tile (`--tile-bg`, `--tile-ink`, `--tile-soft`, `--tile-accent`).
+  The tile holds the icon, name, status line, a one-sentence pitch, its store
+  badges, and three phone screenshots that link to the app's own page. The
+  full description lives on that page, not the home page. "Work for others"
+  lists client projects. To add an app, copy a tile, set its four colors
+  (check the text contrast), and point it at three screenshots.
+- **App pages** have a screenshot gallery ("A Look Inside"), and, where the
+  app has Play Store art, that feature graphic as a banner above the closing
+  panel, linked to the store listing. It is also the page's `og:image`.
+  - The art lives in `features/` and is copied from each app's repo
+    (`store_assets/` or `play/listing/`).
+  - A Simple Way to Pray's screenshots (`aswtp-shots/`) are its iPhone store
+    screenshots, resized.
+  - Introit's (`introit-shots/`) are captures of introit.church at phone
+    size.
+
+  Refresh any of them when the app's own store art changes.
 - **Motion.** One animation on the whole site: on the home page, a pen nib
   draws the gold line under the heading, once (GSAP 3.13 with DrawSVG and
   MotionPath, pinned on jsdelivr, at the bottom of `index.html`). Visitors who
