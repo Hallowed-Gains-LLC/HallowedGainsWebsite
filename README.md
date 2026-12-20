@@ -149,21 +149,20 @@ leads to it.
   change them here.
 - **The price is not on this page, on purpose.** It is on introit.church, and
   this page sends people there for it, so there is one place to change it.
+  "Nothing is paid until a parish publishes its site" is here, because it is
+  how joining works rather than a figure.
 - **The mark** is `introit-icon.svg` (and `introit-icon.png`, for the picture
   on a shared link's card, which will not take an SVG). It is the same shape
   and green as Introit's own tab icon (`MARK_PATH` in `src/layout/icons.ts`
   there).
 
-**When Introit opens to parishes**, three things here are out of date. Each is
-marked `WHEN INTROIT OPENS` in a comment, or is the "Coming Soon" badge:
-
-1. `introit.html`: the "Coming soon" line in the hero and the line under the
-   buttons ("Not yet open to parishes").
-2. `introit.html`: the "Coming Soon" section at the foot, which says Introit
-   is not taking parishes. Say how a parish starts instead.
-3. `index.html`: Introit's entry under "For churches": its "Coming soon"
-   status line, the sentence that says Introit is not taking parishes yet,
-   and "(coming soon)" in the page's `<meta name="description">`.
+**Introit is taking parishes** (in early access, since December 2026). A
+parish asks at [introit.church/join](https://introit.church/join), and both
+this page and the home card send it there with "Ask for a website". The page
+also links First Trinity (`ft.introit.church`) as a parish that uses it,
+because introit.church does. The screenshots in `introit-shots/` are of
+introit.church on a phone (home, the styles, what a parish gets); retake them
+when its front page changes.
 
 The entry under it, "Church Web & App Development", is for custom work and
 sends a parish that wants an ordinary website to Introit.
