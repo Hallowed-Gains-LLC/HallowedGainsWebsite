@@ -232,6 +232,12 @@ build step, so every page carries its own copy: change all of them together).
     size.
 
   Refresh any of them when the app's own store art changes.
+- **The home page's link preview** is `link-preview.jpg` (1200 by 630), set as
+  `og:image` in `index.html`. It is the logo over Pieter Bruegel the Elder's
+  *The Harvesters* (1565; public domain, from The Met's open access
+  collection), the same painting as the Facebook banner. The original is
+  `Social/Link preview.png` in the brand kit on Google Drive. Facebook keeps
+  an old preview until the page is scraped again in its Sharing Debugger.
 - **Motion.** One animation on the whole site: on the home page, a pen nib
   draws the gold line under the heading, once (GSAP 3.13 with DrawSVG and
   MotionPath, pinned on jsdelivr, at the bottom of `index.html`). Visitors who
