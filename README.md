@@ -230,6 +230,9 @@ build step, so every page carries its own copy: change all of them together).
     screenshots, resized.
   - Introit's (`introit-shots/`) are captures of introit.church at phone
     size.
+  - Heavy Laden's (`heavy-laden-shots/`) are captures of the app at phone
+    size, with made-up names. Until a pastor and a coach have approved them,
+    don't show its short prayers or training changes, here or on its page.
 
   Refresh any of them when the app's own store art changes.
 - **The home page's link preview** is `link-preview.jpg` (1200 by 630), set as
