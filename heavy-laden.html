@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heavy Laden: Pray for Someone Between Sets</title>
+    <meta name="description" content="Heavy Laden is a lifting app where each main lift is for a person you pray for between sets. Coming soon to iPhone and Android.">
+    <!-- Open Graph / social preview -->
+    <meta property="og:title" content="Heavy Laden">
+    <meta property="og:description" content="Each main lift is for a person you pray for between sets. Coming soon to iPhone and Android.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://hallowedgains.com/heavy-laden">
+    <meta property="og:image" content="https://hallowedgains.com/heavy-laden-shots/link-preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Three screens of Heavy Laden: today's lifts on a wooden hymn board with a name beside each, one lift with Dan's name above the sets, and the finished workout.">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="heavy-laden-icon.png">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#F7F3E3',   // ivory
+                            100: '#EDE4CC',  // warm ivory (borders / subtle bg)
+                            200: '#DED2B2',  // warm ivory hover
+                            500: '#715F4E',  // warm muted brown (secondary text)
+                            800: '#65342F',  // burgundy red (accent / hover)
+                            900: '#322E2C',  // dark brown/black (headings / dark bg)
+                        },
+                        gold: {
+                            DEFAULT: '#AF9164',
+                            soft: '#EFE3CB',
+                            deep: '#7A6340',
+                        },
+                        silver: {
+                            DEFAULT: '#B4B6B7',
+                            soft: '#E6E7E8',
+                            deep: '#6E7172',
+                        },
+                        burgundy: {
+                            soft: '#F0DCD9',
+                            deep: '#4A2421',
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Analytics (see /analytics.js) -->
+    <script src="/analytics.js" async></script>
+</head>
+<body class="bg-brand-50 text-brand-900 font-sans antialiased flex flex-col min-h-screen">
+
+    <!-- Gold accent stripe -->
+    <div class="h-1 bg-gold w-full"></div>
+
+    <!-- Header -->
+    <header class="bg-brand-900 shadow-lg sticky top-0 z-50 border-b border-gold/40">
+        <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="/" class="flex items-center gap-2 text-brand-50 font-serif font-semibold text-xl tracking-tight">
+                <img src="HallowedGains_Logo_Lettermark_Gold.png" alt="" class="h-9 w-auto object-contain">
+                Hallowed Gains LLC
+            </a>
+            <nav>
+                <ul class="flex gap-6 text-sm font-medium text-brand-50/70">
+                    <li><a href="/" class="hover:text-gold transition-colors">Home</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+
+        <!-- "Coming soon" until the app is in the stores. This page doesn't quote the short prayers, describe
+             the training changes or link the test site: a pastor and a coach haven't approved those yet. -->
+        <section class="bg-brand-900 text-brand-50 border-b-2 border-gold/70">
+            <div class="max-w-5xl mx-auto px-6 py-14 md:py-20 grid md:grid-cols-[1fr_auto] gap-12 items-center">
+                <div>
+                    <div class="flex items-center gap-4 mb-8">
+                        <img src="heavy-laden-icon.png" alt="" width="512" height="512" class="w-16 h-16 rounded-2xl">
+                        <p class="font-semibold text-[#D9BE8F]">Coming soon to iPhone and Android</p>
+                    </div>
+                    <h1 class="font-serif text-5xl md:text-7xl font-bold text-brand-50 mb-6 leading-tight">Heavy Laden</h1>
+                    <p class="text-xl md:text-2xl text-brand-50/90 max-w-xl leading-relaxed">
+                        Each of your main lifts is for a person, and you pray for them between sets.
+                    </p>
+                    <p class="text-brand-50/80 max-w-xl mt-5 leading-relaxed">
+                        Use it on its own, or beside the app you already log in.
+                    </p>
+                </div>
+                <img src="heavy-laden-shots/today.webp" width="540" height="1169" alt="Today's lifts on a wooden hymn board: Jo beside the squat, Dan beside the bench press and Marcy beside the row, each with its weight on number cards" class="w-60 md:w-72 max-w-full h-auto rounded-2xl border border-brand-100 shadow-md bg-brand-900">
+            </div>
+        </section>
+
+        <section class="max-w-5xl mx-auto px-6 py-16 md:py-20">
+            <h2 class="font-serif text-3xl md:text-4xl font-bold text-brand-900 mb-10">How a workout goes</h2>
+            <div class="grid md:grid-cols-3 gap-x-10 gap-y-14">
+                <div>
+                    <img src="heavy-laden-shots/people.webp" width="540" height="1169" loading="lazy" alt="The People list: Dan, back surgery on Friday; Marcy, looking for work; Uncle Ray; and Jo, who is up next" class="w-60 max-w-full h-auto rounded-2xl border border-brand-100 shadow-md bg-brand-900">
+                    <h3 class="font-serif text-2xl font-semibold text-brand-900 mt-6 mb-2">Before you lift</h3>
+                    <p class="text-brand-500 leading-relaxed">Add the people you want to pray for. Each main lift gets one of them, starting with whoever has waited longest. You can change who it is.</p>
+                </div>
+                <div>
+                    <img src="heavy-laden-shots/between-sets.webp" width="540" height="1169" loading="lazy" alt="One lift in progress: Dan's name and Back surgery on Friday above the squat, with one of four sets done and a two-minute rest clock" class="w-60 max-w-full h-auto rounded-2xl border border-brand-100 shadow-md bg-brand-900">
+                    <h3 class="font-serif text-2xl font-semibold text-brand-900 mt-6 mb-2">Between sets</h3>
+                    <p class="text-brand-500 leading-relaxed">Their name stays at the top of the screen, with what you wrote down to pray for. The rest clock runs underneath.</p>
+                </div>
+                <div>
+                    <img src="heavy-laden-shots/after.webp" width="540" height="1169" loading="lazy" alt="The finished workout, with a text ready for Dan that says: Prayed for you today while I was lifting" class="w-60 max-w-full h-auto rounded-2xl border border-brand-100 shadow-md bg-brand-900">
+                    <h3 class="font-serif text-2xl font-semibold text-brand-900 mt-6 mb-2">When you finish</h3>
+                    <p class="text-brand-500 leading-relaxed">You can let them know with a text. It leaves out what you wrote down, and nothing goes to anyone unless you send it.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-white py-16 md:py-20 border-y border-brand-100">
+            <div class="max-w-5xl mx-auto px-6 grid lg:grid-cols-2 gap-x-14 gap-y-16">
+                <div class="grid sm:grid-cols-[auto_1fr] gap-8 items-start">
+                    <img src="heavy-laden-shots/one-page.webp" width="540" height="1169" loading="lazy" alt="One page listing the whole workout: Dan with the squat, Marcy with the bench press and Uncle Ray with the row" class="w-60 sm:w-52 max-w-full h-auto rounded-2xl border border-brand-100 shadow-md bg-brand-900">
+                    <div>
+                        <h2 class="font-serif text-2xl font-bold text-brand-900 mb-3">If you log in another app</h2>
+                        <p class="text-brand-500 leading-relaxed">Keep using it. Heavy Laden can put the whole workout on one page, with each lift and its person, so there is nothing to tap between sets.</p>
+                    </div>
+                </div>
+                <div class="grid sm:grid-cols-[auto_1fr] gap-8 items-start">
+                    <img src="heavy-laden-shots/workout.webp" width="540" height="1169" loading="lazy" alt="Editing a workout: four sets of squats, each with its own weight and reps, and a choice of who to pray for" class="w-60 sm:w-52 max-w-full h-auto rounded-2xl border border-brand-100 shadow-md bg-brand-900">
+                    <div>
+                        <h2 class="font-serif text-2xl font-bold text-brand-900 mb-3">If you don't log yet</h2>
+                        <p class="text-brand-500 leading-relaxed">Make your workouts here. Add any exercise, and give every set its own weight and reps. You can also start from push, pull, legs or from an upper and lower split.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="max-w-5xl mx-auto px-6 py-16 md:py-20 grid md:grid-cols-2 gap-x-14 gap-y-12">
+            <div>
+                <h2 class="font-serif text-2xl font-bold text-brand-900 mb-3">What you write stays with you</h2>
+                <p class="text-brand-500 leading-relaxed">You don't need an account. Names and what you pray for are kept on your phone unless you choose to send or save them somewhere else.</p>
+            </div>
+            <div>
+                <h2 class="font-serif text-2xl font-bold text-brand-900 mb-3">No streaks or points</h2>
+                <p class="text-brand-500 leading-relaxed">The app doesn't score your prayers or count the days you missed.</p>
+            </div>
+            <div>
+                <h2 class="font-serif text-2xl font-bold text-brand-900 mb-3">Fasting and Lent</h2>
+                <p class="text-brand-500 leading-relaxed">We're also working on easier workouts for fasting days and Lent, and on short prayers to use between sets. A coach or dietitian will check the first and a pastor the second before either one is released.</p>
+            </div>
+            <div>
+                <h2 class="font-serif text-2xl font-bold text-brand-900 mb-3">Where the name comes from</h2>
+                <p class="text-brand-500 leading-relaxed">&ldquo;Come unto me, all ye that labour and are heavy laden, and I will give you rest.&rdquo; Matthew 11:28 (KJV)</p>
+            </div>
+            <p class="md:col-span-2 text-sm text-brand-500 border-t border-brand-100 pt-6">The names in these pictures are made up. Heavy Laden is not endorsed by any church body. iPhone is a trademark of Apple Inc., registered in the U.S. and other countries. Android is a trademark of Google LLC.</p>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-900 text-brand-50/70 py-10 text-center text-sm border-t-2 border-gold">
+        <div class="max-w-5xl mx-auto px-6 flex flex-col items-center justify-center gap-3">
+            <nav aria-label="Footer">
+                <ul class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-brand-50/70">
+                    <li><a href="/" class="hover:text-gold transition-colors">Home</a></li>
+                    <li><a href="/contact.html" class="hover:text-gold transition-colors">Contact</a></li>
+                    <li><a href="/privacy.html" class="hover:text-gold transition-colors">Privacy Policy</a></li>
+                    <li><a href="/terms.html" class="hover:text-gold transition-colors">Terms of Service</a></li>
+                </ul>
+            </nav>
+            <div class="flex items-center gap-5">
+                <a href="https://www.facebook.com/hallowedgains" target="_blank" rel="noopener noreferrer" aria-label="Hallowed Gains on Facebook" class="hover:text-gold transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                </a>
+                <a href="https://www.instagram.com/hallowedgainsllc/" target="_blank" rel="noopener noreferrer" aria-label="Hallowed Gains on Instagram" class="hover:text-gold transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                </a>
+            </div>
+            <p>&copy; <script>document.write(new Date().getFullYear())</script> Hallowed Gains LLC. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
